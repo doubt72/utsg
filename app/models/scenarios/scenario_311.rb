@@ -45,8 +45,8 @@ module Scenarios
       def generate
         {
           turns: 6,
-          first_deploy: 2,
-          first_action: 1,
+          first_deploy: 1,
+          first_action: 2,
           date:,
           location: "Arracourt, France",
           author: "The Establishment",
