@@ -645,7 +645,8 @@ function inFiringArc(game: Game, counter: Counter, to: Coordinate): boolean {
   const dx = start.x - end.x
   const dy = end.y - start.y
   const last = game.fireState.lastPath
-  const facing = (counter.unit.turreted && !game.fireState.sponson ? last?.turret : counter.unit.facing) ?? 1
+  let facing = (counter.unit.turreted && !game.fireState.sponson ? last?.turret : counter.unit.facing) ?? 1
+  if (counter.unit.backwardsMount) { facing = normalDir(facing + 3) }
   let a = (Math.atan2(dy,dx) * 180 / Math.PI + facing * 60) % 360
   if (a < 0) { a += 360 }
   if (a > 29.99 && a < 90.01) { return true }

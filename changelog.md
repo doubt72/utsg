@@ -3,6 +3,7 @@
 - Default to selecting stacks on assualt
 - Bug fix: pinned, broken, etc. units should not be automatically selected on move
 - Bug fix: supply dump should be destroyed on hit
+- Bug fix: backwards mount doesn't have reverse firing arc
 - Updated 110, 521
 
 # 0.171
