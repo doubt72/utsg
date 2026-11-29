@@ -7,7 +7,7 @@ module Scenarios
     ALLIES = ["nz"].freeze
     AXIS = ["ita"].freeze
     STATUS = "b"
-    VERSION = "0.5"
+    VERSION = "0.6"
 
     DATE = [1941, 1, 11].freeze
     LAYOUT = [15, 23, "x"].freeze
@@ -25,7 +25,7 @@ module Scenarios
     AXIS_UNITS = {
       "0": { list: [
         :ita_leader_3_1,
-        [7, :ita_blackshirt_s],
+        [6, :ita_blackshirt_s],
         [2, :ita_fiat_revelli_1935],
         :ita_autoblindo_41,
       ] },

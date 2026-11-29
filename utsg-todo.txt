@@ -1,4 +1,8 @@
 Features/Bug Fixes
+  + Supply dump should not have morale checks
+  + Should not select broken, exhausted, pinned units on movement
+  + Select all for assault move
+  - Rear firing not rear firing
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios

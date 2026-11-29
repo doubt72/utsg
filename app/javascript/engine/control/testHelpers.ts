@@ -223,7 +223,7 @@ export const testRSqdDecoy: UnitData = {
 }
 
 export const testRDump: UnitData = {
-  id: "r_other_dump", t: "other", c: "ussr", n: "Port Facility", i: "supply", y: 0, s: 5, f: 0, r: 0, v: 0, o: {}
+  id: "r_other_dump", t: "other", c: "ussr", n: "Port Facility", i: "supply", y: 0, s: 6, f: 0, r: 0, v: 0, o: {}
 }
 
 export const testWire: FeatureData = {

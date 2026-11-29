@@ -78,6 +78,10 @@ export default class MoveState extends BaseState {
     if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
       for (const c of this.map.countersAt(hex)) {
         if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
+        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
+        if (c.unit.currentMovement < 1) { continue }
+        if (selection.unit.isActivated && !c.unit.isActivated) { continue }
+        if (selection.unit.isTired && !c.unit.isTired) { continue }
         let found = selection.unit.id === c.unit.id
         for (const u of units) {
           if (u.unit.id === c.unit.id) {
@@ -93,8 +97,8 @@ export default class MoveState extends BaseState {
     }
     units.forEach(u => {
       allSelection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
+      this.map.select(u.unit)
     })
-    units.forEach(c => this.map.select(c.unit))
     this.selection = allSelection
     this.initialSelection = initialSelection
     this.addActions = []

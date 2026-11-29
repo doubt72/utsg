@@ -188,10 +188,6 @@ describe("assault movement", () => {
 
     game.setGameState(new AssaultState(game))
 
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
 
@@ -293,10 +289,6 @@ describe("assault movement", () => {
 
     game.setGameState(new AssaultState(game))
 
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
 
@@ -334,10 +326,6 @@ describe("assault movement", () => {
 
     game.setGameState(new AssaultState(game))
 
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
 
@@ -472,10 +460,6 @@ describe("assault movement", () => {
 
     game.setGameState(new AssaultState(game))
 
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
     expect(game.gameState?.selection.length).toBe(2)
 
     expect(game.gameState?.openHex(2, 2)).toBe(hexOpenType.All)
@@ -1456,7 +1440,7 @@ describe("assault movement", () => {
     expect(game.eliminatedUnits.length).toBe(1)
     expect(game.eliminatedUnits[0].name).toBe("Port Facility")
     expect(game.playerOneScore).toBe(10)
-    expect(game.playerTwoScore).toBe(15)
+    expect(game.playerTwoScore).toBe(16)
 
     expect(game.actions[0].stringValue).toBe(
       "German Rifle assault moved from D3 to C3, Soviet Port Facility destroyed"

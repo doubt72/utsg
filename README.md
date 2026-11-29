@@ -2,7 +2,7 @@
 
 ## A Hex Too Far
 
-(was Unnamed TSG.)
+(previously Unnamed TSG)
 
 `.tool-versions` has current versions of ruby, nodejs, yarn used.  I use asdf to
 handle the installs.

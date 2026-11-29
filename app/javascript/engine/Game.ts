@@ -889,6 +889,10 @@ export default class Game {
   }
 
   addMoraleCheck(check: ComplexCheck): void {
+    if (check.unit.baseMovement === 0) {
+      this.scenario.map.eliminateCounter(check.to, check.unit.id)
+      return
+    }
     for (const c of this.moraleChecksNeeded) {
       if (c.unit.id === check.unit.id) {
         // If x/y same, due to cavalry attack, if not due to rapid reaction

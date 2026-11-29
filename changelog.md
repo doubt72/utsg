@@ -1,3 +1,10 @@
+# 0.172
+
+- Default to selecting stacks on assualt
+- Bug fix: pinned, broken, etc. units should not be automatically selected on move
+- Bug fix: supply dump should be destroyed on hit
+- Updated 110, 521
+
 # 0.171
 
 - Default to selecting stacks on movement

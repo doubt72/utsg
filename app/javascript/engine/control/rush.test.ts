@@ -170,6 +170,11 @@ describe("rush movement", () => {
 
     game.setGameState(new MoveState(game))
 
+    select(map, {
+      counter: map.countersAt(loc)[1],
+      target: { type: "map", xy: loc }
+    }, () => {})
+    expect(unit2.selected).toBe(true)
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)
 
@@ -239,6 +244,12 @@ describe("rush movement", () => {
     expect(game.moveState.smoke).toBe(false)
     expect(game.moveState.dropping).toBe(false)
     expect(game.moveState.loading).toBe(false)
+
+    select(map, {
+      counter: map.countersAt(loc)[1],
+      target: { type: "map", xy: loc }
+    }, () => {})
+    expect(unit2.selected).toBe(true)
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)
 
@@ -308,6 +319,12 @@ describe("rush movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+
+    select(map, {
+      counter: map.countersAt(loc)[1],
+      target: { type: "map", xy: loc }
+    }, () => {})
+    expect(unit2.selected).toBe(true)
 
     expect(game.gameState?.selection.length).toBe(2)
 

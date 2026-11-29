@@ -16,7 +16,7 @@ import Feature from "../Feature"
 import {
   createBlankGame, createFireGame, testGAC, testGCrew, testGFT, testGGun, testGInf, testGLdr,
   testGMC, testGMG, testGMortar, testGRadio, testGRadioAS, testGRadioNapalm, testGSC, testGTank,
-  testGTruck, testITank, testJapSNLF, testJSC, testPill, testRBike, testRGun, testRHorse, testRHT,
+  testGTruck, testITank, testJapSNLF, testJSC, testPill, testRBike, testRDump, testRGun, testRHorse, testRHT,
   testRInf, testRLdr, testRMG, testRRadio, testRSPG, testRTank, testRTD, testRTruck, testSmoke, testWire
 } from "./testHelpers"
 import FireState from "./state/FireState"
@@ -442,6 +442,55 @@ describe("ranged fire attacks", () => {
       expect(game.moraleChecksNeeded).toStrictEqual(
         [{ unit: target, from: [floc], to: tloc, incendiary: false, critical: true }]
       )
+    })
+
+    test("fire on supply dump", () => {
+      const game = createBlankGame()
+      const map = game.scenario.map
+      const firing = new Unit(testGInf)
+      firing.id = "firing1"
+      const floc = new Coordinate(3, 2)
+      map.addCounter(floc, firing)
+      map.select(firing)
+
+      const target = new Unit(testRDump)
+      target.id = "target1"
+      const tloc = new Coordinate(2, 0)
+      map.addCounter(tloc, target)
+
+      expect(target.canCarrySupport).toBe(false)
+      expect(target.canHandle).toBe(false)
+
+      game.setGameState(new FireState(game, false))
+
+      select(map, {
+        counter: map.countersAt(tloc)[0],
+        target: { type: "map", xy: tloc }
+      }, () => {})
+      expect(target.targetSelected).toBe(true)
+
+      const fp = firepower(game, makeAction(game, ["firing1"]), target, tloc, false, [false])
+      expect(fp.fp).toBe(7)
+      expect(baseToHit(fp.fp)).toBe(13)
+      expect(fireHindrance(game, makeAction(game, ["firing1"]), tloc)).toBe(0)
+      const mods = untargetedModifiers(
+        game, makeAction(game, ["firing1"]), makeAction(game, ["target1"]),
+        game.fireState.path as GameActionPath[], false
+      )
+      expect(mods.mod).toBe(-1)
+      expect(mods.why.length).toBe(1)
+      expect(mods.why[0]).toBe("- minus 1 for half range or less")
+
+      const original = Math.random
+      vi.spyOn(Math, "random").mockReturnValue(0.99)
+      game.gameState?.finish()
+      Math.random = original
+
+      expect(game.moraleChecksNeeded).toStrictEqual([])
+      expect(game.eliminatedUnits.length).toBe(1)
+      expect(game.eliminatedUnits[0].name).toBe("Port Facility")
+      expect(game.playerOneScore).toBe(10)
+      expect(game.playerTwoScore).toBe(16)
     })
 
     test("firing with weather", () => {

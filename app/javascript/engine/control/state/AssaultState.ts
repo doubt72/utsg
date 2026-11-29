@@ -34,8 +34,11 @@ export default class AssaultState extends BaseState {
       facing: selection.unit.rotates ? selection.unit.facing : undefined ,
       turret: selection.unit.turreted ? selection.unit.turretFacing : undefined,
     }
-    const units = selection.children
-    units.forEach(c => this.map.select(c.unit))
+    const children = selection.children
+    const units = [...children]
+    for (const c of children) {
+      for (const cc of c.children) { units.push(cc) }
+    }
     let canSelect = selection.unit.canCarrySupport
     if (canSelect) {
       let check = false
@@ -54,13 +57,32 @@ export default class AssaultState extends BaseState {
       x: loc.x, y: loc.y, id: selection.unit.id, name: selection.unit.name, counter: selection
     }]
     units.forEach(u => {
-      const hex = u.hex as Coordinate
-      this.selection.push({
-        x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u
-      })
       this.initialSelection.push({
         x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u
       })
+    })
+    if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
+      for (const c of this.map.countersAt(hex)) {
+        if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
+        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
+        if (c.unit.currentMovement < 1 || c.unit.isActivated) { continue }
+        if (c.unit.playerNation !== selection.unit.playerNation) { continue }
+        let found = selection.unit.id === c.unit.id
+        for (const u of units) {
+          if (u.unit.id === c.unit.id) {
+            found = true
+            break
+          }
+        }
+        if (!found) {
+          units.push(c)
+          for (const cc of c.children) { units.push(cc) }
+        }
+      }
+    }
+    units.forEach(u => {
+      this.selection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
+      this.map.select(u.unit)
     })
     this.path = [loc]
     this.game.actionPathLength = 1

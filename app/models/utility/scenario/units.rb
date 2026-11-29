@@ -45,8 +45,8 @@ module Utility
           lu = {}
           key = %i[c n i y s f r v o]
           [
-            ["ita", "Supply Dump", "supply", 0, 8, 0, 0, 0, {}],
-            ["ger", "Port Facility", "supply", 0, 5, 0, 0, 0, {}],
+            ["ita", "Supply Dump", "supply", 0, 6, 0, 0, 0, {}],
+            ["ger", "Port Facility", "supply", 0, 6, 0, 0, 0, {}],
           ].each do |unit|
             other = { t: "other" }
             unit.each_with_index do |v, i|
