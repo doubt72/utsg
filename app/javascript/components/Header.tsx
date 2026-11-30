@@ -15,7 +15,7 @@ export default function Header({ hideAbout, hideProfile}: HeaderProps) {
 
   const loggedIn = (
     <div className="header-section header-right">
-      <span className="mr1em">logged in as {localStorage.getItem("username")}</span>
+      <span className="mr1em" style={{verticalAlign: "-2px"}}>logged in as {localStorage.getItem("username")}</span>
       { (hideProfile === "true") ? '' : profileSection }
       <LogoutButton />
     </div>
