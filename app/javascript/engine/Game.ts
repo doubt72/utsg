@@ -788,6 +788,18 @@ export default class Game {
     return rc
   }
 
+  get lastRoutCount(): number {
+    for (let i = this.lastActionIndex; i >= 0; i--) {
+      const action = this.actions[i]
+      if (action.undone) { continue }
+      if (action.type === "phase") { break }
+      if (action.type === "rout_all") {
+        return action.data.target?.length ?? 0
+      }
+    }
+    return 0
+  }
+
   findActionBySequence(sequence: number): BaseAction | false {
     for (const a of this.actions) {
       if (a.sequence === sequence) { return a }

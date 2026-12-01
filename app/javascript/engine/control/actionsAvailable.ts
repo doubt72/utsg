@@ -252,11 +252,19 @@ function addMainPhaseActions(game: Game, actions: GameControl[]): void {
   } else if (game.gameState?.type === stateType.Breakdown) {
     actions.push({ type: "breakdown" })
   } else if (game.gameState?.type === stateType.RoutAll) {
-      actions.unshift({ type: "none", message: "enemy rout" })
-      actions.push({ type: "enemy_rout" })
-      actions.push({ type: "cancel_action" })
+    const count = game.gameState?.selection.length ?? 0
+    actions.unshift({
+      type: "none", message: `${count} routable unit${count !== 1 ? "s" : ""}`
+    })
+    actions.push({ type: "enemy_rout" })
+    actions.push({ type: "cancel_action" })
   } else if (game.gameState?.type === stateType.RoutCheck) {
-      actions.push({ type: "rout_check" })
+    const count = game.lastRoutCount
+    const current = game.routCheckNeeded.length
+    actions.unshift({
+      type: "none", message: `checking ${1 + count - current} of ${count}`
+    })
+    actions.push({ type: "rout_check" })
   } else if (game.gameState?.type === stateType.Rout) {
     addRoutActions(game, actions)
   } else if (game.gameState?.type === stateType.MoraleCheck) {
@@ -382,7 +390,7 @@ function addMoveActions(game: Game, actions: GameControl[]): void {
       actions.unshift({ type: "none", message: "select additional units or select hex to move" })
     }
     if (!action.escaping) {
-      if (actionSelect.turreted && !actionSelect.isTurretJammed) {
+      if (actionSelect.turreted && !actionSelect.isTurretJammed && action.path.length > 1) {
         actions.push({ type: "move_rotate_toggle" })
       }
       if (showMoveEscape(game)) {

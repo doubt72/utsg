@@ -159,6 +159,9 @@ export default class MoveState extends BaseState {
       if (selection.unit.decoy && c.hasFeature && c.feature.type === featureType.Mines) {
         return hexOpenType.Closed
       }
+      if (selection.unit.isVehicle && c.hasFeature && c.feature.impassableToVehicles) {
+        return hexOpenType.Closed
+      }
       if (c.hasFeature && c.feature.type === featureType.Fire) { return hexOpenType.Closed }
       if (c.hasUnit && selection.unit.playerNation !== c.unit.playerNation && !c.unit.isWreck &&
           !c.unit.operated) {

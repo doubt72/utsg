@@ -7,7 +7,7 @@ module Scenarios
     ALLIES = ["cze"].freeze
     AXIS = ["ger"].freeze
     STATUS = "b"
-    VERSION = "0.3"
+    VERSION = "0.4"
 
     DATE = [1938, 10, 1].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -27,6 +27,8 @@ module Scenarios
         [8, :wire],
       ] },
       "2": { list: [
+        [2, :alm_regular_s],
+        :alm_zb_vz__30,
         [4, :alm_lt_vz__35],
         [2, :alm_lt_vz__38],
       ] },
@@ -58,7 +60,7 @@ module Scenarios
     class << self
       def generate
         {
-          turns: 6,
+          turns: 5,
           first_deploy: 1,
           first_action: 2,
           date:,
@@ -81,7 +83,7 @@ module Scenarios
           Union). At that point the situation in the Sudetenland had reached a
           crisis point: many of the inhabitants of the Sudetenland were ethnic
           Germans, and at the same time that Germany had been putting pressure
-          on Czechoslovakia to ced the Sudetenland, it had also been
+          on Czechoslovakia to cede the Sudetenland, it had also been
           supporting unrest in the region among the German-speaking locals to
           the point that it had become an undeclared war, mainly between the
           insurgent paramilitary SFK (Freikorps Sudetenland) and Czechoslovak

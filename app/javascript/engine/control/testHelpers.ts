@@ -242,6 +242,11 @@ export const testMineAT: FeatureData = {
   id: "mines_at", ft: 1, n: "AT Minefield", t: "mines", i: "mines", f: 8, r: 0, v: "A", o: { p: 1 }
 }
 
+export const testHedgehog: FeatureData = {
+  id: "hedgehog", ft: 1, n: "Hedgehog", t: "roadblock", i: "tanktrap", f: 0, r: 0, v: 0,
+  o: { vi: 1 }, h: 1
+}
+
 export const testPill: FeatureData = {
   id: "bunker", ft: 1, n: "Bunker", t: "bunker", i: "bunker",
   o: { da: { f: 4, s: 4, r: 1 } },

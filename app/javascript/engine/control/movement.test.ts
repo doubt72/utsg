@@ -15,7 +15,7 @@ import IllegalActionError from "../actions/IllegalActionError"
 import {
   createBlankGame, createMoveGame, testGBike, testGCrew, testGGun, testGHorse, testGInf, testGLdr, testGMG,
   testGMotorcycle,
-  testGTank, testGTruck, testJapSNLF, testMine, testMineAP, testMineAT, testRInf, testRMG, testRTank,
+  testGTank, testGTruck, testHedgehog, testJapSNLF, testMine, testMineAP, testMineAT, testRInf, testRMG, testRTank,
   testSmoke, testWire
 } from "./testHelpers"
 import Feature from "../Feature"
@@ -606,6 +606,49 @@ describe("movement", () => {
     expect(game.gameState?.openHex(3, 2)).toBe(hexOpenType.Enemy)
     expect(game.gameState?.openHex(4, 3)).toBe(1)
     expect(game.gameState?.openHex(3, 3)).toBe(hexOpenType.Overstack)
+  })
+
+  test("tank can't move into hedgehog", () => {
+    const game = createBlankGame()
+    const map = game.scenario.map
+    const unit = new Unit(testGTank)
+    unit.id = "test1"
+    unit.facing = 1
+    const loc = new Coordinate(4, 2)
+    map.addCounter(loc, unit)
+    map.select(unit)
+
+    const hh = new Feature(testHedgehog)
+    hh.id = "hedgehog"
+    map.addCounter(new Coordinate(3, 2), hh)
+
+    game.setGameState(new MoveState(game))
+
+    expect(game.gameState?.selection.length).toBe(1)
+    expect(game.moveState.doneSelect).toBe(true)
+
+    expect(game.gameState?.openHex(3, 2)).toBe(hexOpenType.Closed)
+  })
+
+  test("infantry can move into hedgehog", () => {
+    const game = createBlankGame()
+    const map = game.scenario.map
+    const unit = new Unit(testGInf)
+    unit.id = "test1"
+    const loc = new Coordinate(4, 2)
+    map.addCounter(loc, unit)
+    map.select(unit)
+
+    const hh = new Feature(testHedgehog)
+    hh.id = "hedgehog"
+    map.addCounter(new Coordinate(3, 2), hh)
+
+    game.setGameState(new MoveState(game))
+
+    expect(game.gameState?.selection.length).toBe(1)
+    expect(game.moveState.doneSelect).toBe(true)
+
+    expect(game.gameState?.openHex(3, 2)).toBe(1)
   })
 
   test("can't move into blaze", () => {

@@ -1,3 +1,10 @@
+# 0.173
+
+- Added rout count information for rout all in interface
+- Bug fix: tank traps should be impassible to vehicles
+- Bug fix: rotating turret before starting move caused issues with undo
+- Updated 901
+
 # 0.172
 
 - Default to selecting stacks on assualt
