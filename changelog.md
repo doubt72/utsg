@@ -1,3 +1,9 @@
+# 0.174
+
+- Bug fix: don't allow non-activated units to selected for rush
+- Bug fix: activated units should not be multiselected on move
+- Promote 801
+
 # 0.173
 
 - Added rout count information for rout all in interface

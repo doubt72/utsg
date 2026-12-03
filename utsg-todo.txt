@@ -1,8 +1,6 @@
 Features/Bug Fixes
-  + How many routed units (routeable units)
-  + Hedgehogs don't block movement
-  + Undo didn't undo turret (don't allow turret to be moved first)
-  ? Waiting for opponent fire check when it's a morale check after offboard
+  + Moving multiselected already activated unit
+  + Rushing unit should not be able to multiselect non-activated unit
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios
@@ -11,6 +9,7 @@ Features/Bug Fixes
   - Strategy notes
 
 Keep an Eye out for:
+  ? Waiting for opponent fire check when it's a morale check after offboard
   ? Decoy next to hit revealed
   ? Improve animation performance
   ? Make sure sub-counter closed with counter

@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Somosierra Pass"
     ALLIES = ["rsp"].freeze
     AXIS = ["nsp"].freeze
-    STATUS = "b"
-    VERSION = "0.3"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1936, 7, 29].freeze
     LAYOUT = [15, 23, "x"].freeze

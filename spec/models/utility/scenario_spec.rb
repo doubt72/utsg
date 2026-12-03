@@ -415,7 +415,7 @@ RSpec.describe Utility::Scenario do
       expect(Utility::Scenario.checksum("723")).to be == "0.2a-7ea79d9df751b0698515b4898b47ba09"
       expect(Utility::Scenario.checksum("724")).to be == "0.2a-1c1a94b28e9415fb3678d5db05c4aca5"
 
-      expect(Utility::Scenario.checksum("801")).to be == "0.3b-3916d7721799e7eb6819cc9721183185"
+      expect(Utility::Scenario.checksum("801")).to be == "1.0-a9f1d9dff5007d506f98748de2ff2b4b"
       expect(Utility::Scenario.checksum("802")).to be == "0.2a-fab60dcf702c0963b85301145a93aeef"
       expect(Utility::Scenario.checksum("803")).to be == "0.2a-c858a46ae8012e386fc6cbe90d9052a2"
       expect(Utility::Scenario.checksum("804")).to be == "0.2a-b6124d7d94207a31f652818c61735ab0"

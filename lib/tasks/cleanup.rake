@@ -4,7 +4,7 @@ namespace :db do
   desc "clean up old game data"
   task cleanup: :environment do
     puts "removing tagged games"
-    ids = [] # 186, 187, 189, 190, 195
+    ids = [] # 186, 187, 189, 190, 195, 196
     Game.where(id: ids).delete_all
 
     puts "cleaning up old scenario version"

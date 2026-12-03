@@ -81,6 +81,8 @@ export default class MoveState extends BaseState {
         if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
         if (c.unit.currentMovement < 1) { continue }
         if (selection.unit.isActivated && !c.unit.isActivated) { continue }
+        if (selection.unit.isNormal && c.unit.isActivated) { continue }
+        if (selection.unit.isNormal && c.unit.isTired) { continue }
         if (selection.unit.isTired && !c.unit.isTired) { continue }
         let found = selection.unit.id === c.unit.id
         for (const u of units) {
@@ -733,6 +735,10 @@ export default class MoveState extends BaseState {
     }
     if (!this.rushing && counter.unit.isActivated) {
       this.game.addMessage("can't move an activated unit")
+      return false
+    }
+    if (this.rushing && counter.unit.isNormal) {
+      this.game.addMessage("can't rush move a non-activated unit")
       return false
     }
     if (counter.unit.encumberedMovement(this.rushing) <= 0) {

@@ -236,6 +236,7 @@ describe("rush movement", () => {
     const unit2 = new Unit(testGInf)
     unit2.id = "test2"
     unit2.baseMovement = 3
+    unit2.activate()
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
@@ -245,11 +246,6 @@ describe("rush movement", () => {
     expect(game.moveState.dropping).toBe(false)
     expect(game.moveState.loading).toBe(false)
 
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
-    expect(unit2.selected).toBe(true)
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)
 
@@ -297,7 +293,7 @@ describe("rush movement", () => {
     expect(all[0].hex?.x).toBe(4)
     expect(all[0].hex?.y).toBe(2)
     expect(all[0].unit.name).toBe("Rifle")
-    expect(all[0].unit.isNormal).toBe(true)
+    expect(all[0].unit.isActivated).toBe(true)
     expect(all[1].hex?.x).toBe(4)
     expect(all[1].hex?.y).toBe(2)
     expect(all[1].unit.name).toBe("Rifle")
@@ -316,15 +312,10 @@ describe("rush movement", () => {
 
     const unit2 = new Unit(testGLdr)
     unit2.id = "test2"
+    unit2.activate()
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
-
-    select(map, {
-      counter: map.countersAt(loc)[1],
-      target: { type: "map", xy: loc }
-    }, () => {})
-    expect(unit2.selected).toBe(true)
 
     expect(game.gameState?.selection.length).toBe(2)
 
@@ -386,7 +377,7 @@ describe("rush movement", () => {
     expect(all[1].hex?.x).toBe(4)
     expect(all[1].hex?.y).toBe(2)
     expect(all[1].unit.name).toBe("Leader")
-    expect(all[1].unit.isNormal).toBe(true)
+    expect(all[1].unit.isActivated).toBe(true)
   })
 
   test("can pick up sw", () => {
