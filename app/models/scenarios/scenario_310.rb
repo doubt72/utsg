@@ -7,7 +7,7 @@ module Scenarios
     ALLIES = ["uk"].freeze
     AXIS = ["ger"].freeze
     STATUS = "b"
-    VERSION = "0.5"
+    VERSION = "0.6"
 
     DATE = [1944, 9, 18].freeze
     LAYOUT = [15, 36, "x"].freeze
@@ -16,13 +16,14 @@ module Scenarios
       "0": { list: [
         :uk_leader_6_1,
         :uk_leader_5_2,
-        [5, :uk_guard_s],
+        :uk_leader_5_1,
+        [6, :uk_guard_s],
         [2, :uk_bren_lmg],
         :uk_ml_3inch,
         :uk_radio_152mm,
         [2, :uk_cromwell],
-        [3, :uk_m4_sherman],
-        :uk_sherman_firefly,
+        [2, :uk_m4_sherman],
+        [2, :uk_sherman_firefly],
         [2, :uk_universal_carrier],
         :uk_m8_greyhound,
       ] },
@@ -38,8 +39,7 @@ module Scenarios
 
     AXIS_UNITS = {
       "0": { list: [
-        :ger_leader_5_1,
-        :ger_leader_4_1,
+        [2, :ger_leader_4_1],
         [5, :ger_fallschirmjager_s],
         [2, :ger_crew_t],
         [2, :ger_mg_42],
@@ -110,8 +110,8 @@ module Scenarios
           allied_dir: 2.5,
           axis_dir: 5.5,
           victory_hexes: [
-            [6, 5, 2], [10, 9, 2], [3, 15, 2], [7, 16, 2], [11, 21, 2], [9, 22, 2], [4, 25, 2],
-            [13, 10, 2], [9, 6, 2], [7, 9, 2], [5, 31, 1],
+            [10, 9, 2], [11, 21, 2], [9, 22, 2], [4, 25, 2], [9, 6, 2], [7, 9, 2], [5, 31, 1],
+            [7, 15, 2], [5, 19, 2],
           ],
           allied_setup: {
             "0" => [
