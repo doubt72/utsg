@@ -68,7 +68,6 @@ export default class FireStartAction extends BaseAction {
       const dice = this.diceResult[i].result
       if (dice.result <= this.needed(i)) {
         this.map.addFire(loc)
-        this.game.observeNeeded.push(loc)
       } else if (dice.result <= 7 && this.startData[i].vehicle && this.startData[i].tank) {
         const unit = new Unit(unitDataForTankCrew(`uf-${this.game.actions.length}`, this.startData[i].nation as string))
         unit.playerNation = this.startData[i].player_nation as string

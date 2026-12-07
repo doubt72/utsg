@@ -869,5 +869,12 @@ export default class FireAction extends BaseAction {
       this.game.resetCurrentPlayer()
     }
     this.game.addActionAnimations(anims)
+    for (const c of this.origin) {
+      let found = false
+      for (const o of this.game.observeNeeded) {
+        if (o.x === c.x && o.y === c.y) { found = true }
+      }
+      if (!found) { this.game.observeNeeded.push(new Coordinate(c.x, c.y)) }
+    }
   }
 }

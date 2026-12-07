@@ -34,6 +34,8 @@ export default class ObserveAction extends BaseAction {
       const unit = this.game.findUnitById(t.id) as Unit
       unit.observed = true
     }
-    this.game.addActionAnimations([{ loc, type: "observed" }])
+    if (!this.game.suppressAnimations) {
+      setTimeout(() => this.game.addActionAnimations([{ loc, type: "observed" }]), 1000)
+    }
   }
 }

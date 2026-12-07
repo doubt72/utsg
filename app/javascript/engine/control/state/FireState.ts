@@ -7,7 +7,6 @@ import Counter from "../../Counter";
 import Game from "../../Game";
 import GameAction, { GameActionPath } from "../../GameAction";
 import Unit from "../../Unit";
-import { observe } from "../decoy";
 import {
   areaFire, armorAtArc, canMultiSelectFire, canToggleSponson, inRange, leadershipRange, rapidFire,
   refreshTargetSelection, sortReactionTargets, unTargetSelectExceptChain
@@ -339,13 +338,6 @@ export default class FireState extends BaseState {
       }
     }, this.game)
     this.execute(action)
-    for (const c of this.selection) { observe(this.game, new Coordinate(c.x, c.y)) }
-    if (this.game.observeNeeded.length > 0) {
-      for (const c of this.game.observeNeeded) {
-        observe(this.game, c)
-      }
-      this.game.observeNeeded = []
-    }
   }
 
   canBeMultiselected(counter: Counter): boolean {

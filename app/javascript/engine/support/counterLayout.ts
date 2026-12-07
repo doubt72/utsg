@@ -124,7 +124,6 @@ export function nameLayout(counter: Counter): CounterLayout | false {
 
 export function counterStatusLayout(counter: Counter): StatusLayout | boolean {
   if (!counter.hasUnit) { return false }
-  if (!counter.unit.visible) { return false }
   const showAllCounters = counter.onMap ? counter.map?.showAllCounters : counter.showAllCounters
   if (counter.unit.isWreck || showAllCounters) { return false }
   const loc = new Coordinate(counter.x + 40, counter.y + 46)

@@ -4,7 +4,6 @@ import { rolld10 } from "../../../utilities/utilities";
 import Counter from "../../Counter";
 import Game from "../../Game";
 import GameAction from "../../GameAction";
-import { observe } from "../decoy";
 import BaseState, { stateType } from "./BaseState";
 
 // Handle fire spreading/extinguish
@@ -56,11 +55,5 @@ export default class FireCheckState extends BaseState {
     }, this.game)
     out ? this.game.fireOutCheckNeeded.shift() : this.game.fireSpreadCheckNeeded.shift()
     this.execute(action)
-    if (this.game.observeNeeded.length > 0) {
-      for (const c of this.game.observeNeeded) {
-        observe(this.game, c)
-      }
-      this.game.observeNeeded = []
-    }
   }
 }

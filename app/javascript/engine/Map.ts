@@ -1093,11 +1093,11 @@ export default class Map {
     }
     sortStacks(this)
     this.game?.addActionAnimations([{ loc, type: "blaze" }])
+    this.game?.observeNeeded.push(loc)
   }
 
   spreadFire(loc: Coordinate) {
     const newLoc = neightborCoordinate(loc, this.windDirection)
-    this.game?.observeNeeded.push(newLoc)
     this.addFire(newLoc)
   }
 }

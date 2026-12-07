@@ -16,6 +16,7 @@ import select from "./select"
 import SniperState from "./state/SniperState"
 import FireCheckState from "./state/FireCheckState"
 import RoutState from "./state/RoutState"
+import { observe } from "./decoy"
 
 describe("decoy", () => {
   describe("decoy actions", () => {
@@ -450,9 +451,17 @@ describe("decoy", () => {
       game.gameState?.finish()
       Math.random = original
 
+      expect(game.observeNeeded.length).toBe(1)
+      expect(game.observeNeeded[0].x).toBe(2)
+      expect(game.observeNeeded[0].y).toBe(2)
+
       expect(game.actions[0].stringValue).toBe(
         "German squad at C3 fired at Soviet Rifle at E3; target 12, rolled 2 [2d10: 1 + 1]: miss"
       )
+
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
+
       expect(game.actions[1].stringValue).toBe("German unit Rifle observed at C3")
 
       expect(map.allCounters.length).toBe(2)
@@ -490,6 +499,13 @@ describe("decoy", () => {
       vi.spyOn(Math, "random").mockReturnValue(0.01)
       game.gameState?.finish()
       Math.random = original
+
+      expect(game.observeNeeded.length).toBe(1)
+      expect(game.observeNeeded[0].x).toBe(2)
+      expect(game.observeNeeded[0].y).toBe(2)
+
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
 
       expect(game.actions.length).toBe(1)
       expect(game.actions[0].stringValue).toBe(
@@ -530,10 +546,21 @@ describe("decoy", () => {
       game.gameState?.finish()
       Math.random = original
 
+      expect(game.observeNeeded.length).toBe(2)
+      expect(game.observeNeeded[0].x).toBe(4)
+      expect(game.observeNeeded[0].y).toBe(2)
+
       expect(game.actions[0].stringValue).toBe(
         "German Rifle at C3 fired at Soviet squad at E3; target 12, rolled 20 [2d10: 10 + 10]: critical hit"
       )
+
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(1)
+
       expect(game.actions[1].stringValue).toBe("Soviet unit Rifle observed at E3")
+
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
 
       expect(map.allCounters.length).toBe(2)
       expect(map.allCounters[0].unit.observed).toBe(true)
@@ -572,10 +599,18 @@ describe("decoy", () => {
       game.gameState?.finish()
       Math.random = original
 
+      expect(game.observeNeeded.length).toBe(1)
+      expect(game.observeNeeded[0].x).toBe(2)
+      expect(game.observeNeeded[0].y).toBe(2)
+
       expect(game.actions[0].stringValue).toBe(
         "German PzKpfw 35(t) at C3 fired at Soviet squad at E3; targeting roll: target 8, " +
           "rolled 36 [d10x10: 6 x 6]: hit; roll for effect: target 15, rolled 12 [2d10: 6 + 6]: no effect"
       )
+
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
+
       expect(game.actions[1].stringValue).toBe("German unit PzKpfw 35(t) observed at C3")
 
       expect(map.allCounters.length).toBe(4)
@@ -640,9 +675,16 @@ describe("decoy", () => {
       game.gameState?.finish()
       Math.random = original
 
+      expect(game.observeNeeded.length).toBe(1)
+      expect(game.observeNeeded[0].x).toBe(3)
+      expect(game.observeNeeded[0].y).toBe(2)
+
       expect(game.actions[0].stringValue).toBe(
         "Soviet sniper check: target 3, rolled 2 [2d10: 1 + 1], sniper hit"
       )
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
+
       expect(game.actions[1].stringValue).toBe("German decoy squad removed at D3")
 
       expect(map.allCounters.length).toBe(0)
@@ -730,10 +772,16 @@ describe("decoy", () => {
       vi.spyOn(Math, "random").mockReturnValue(0.01)
       state.finish()
       Math.random = original
+      expect(game.observeNeeded.length).toBe(1)
+      expect(game.observeNeeded[0].x).toBe(1)
+      expect(game.observeNeeded[0].y).toBe(0)
 
       expect(game.actions[1].stringValue).toBe(
         "fire spread check for A1: fire spreads on 2 or less, rolled 1 [d10], fire spreads"
       )
+      observe(game, game.observeNeeded[0])
+      expect(game.observeNeeded.length).toBe(0)
+
       expect(game.actions[2].stringValue).toBe("Soviet decoy squad removed at B1")
     })
   })

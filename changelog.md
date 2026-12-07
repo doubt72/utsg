@@ -3,6 +3,8 @@
 - Split/join decoy squads
 - Don't allow decoys to be deployed next to opponent units
 - Tweak buttons (remove resign when unit selected, squeeze move/rush/assault one/stack).
+- Bug fix: fix observed animation timing after sniper
+- Bug fix: refactor observation due to broken current inconsistent implementation
 - Updated 016 (and molotov cocktail fp 4 > 6)
 
 # 0.175

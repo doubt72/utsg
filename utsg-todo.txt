@@ -1,19 +1,15 @@
 Features/Bug Fixes
-  + Remove resignation button when unit selected / Squeeze buttons
-  + Prevent decoys from deploying near or with enemy units
-  + Allow decoy split/join
+  + Sniper/decoy uncovered animations simultaneous
+  + Bug where wrong hex somehow observed?
   - Cancel displace only allows same hex to be selected
-  - Sniper/decoy uncovered animations simultaneous
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios
     - Limit 1 / 3 for finished (not resigned) one game / 5 for ten games
-  - Add Some Developer Notes
   - Strategy notes
 
 Keep an Eye out for:
   ? Waiting for opponent fire check when it's a morale check after offboard
-  ? Decoy next to hit revealed
   ? Improve animation performance
   ? Make sure sub-counter closed with counter
   ? Problematic Game Controls performance (excessive refreshes still)

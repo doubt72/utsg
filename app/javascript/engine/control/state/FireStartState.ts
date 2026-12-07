@@ -2,7 +2,6 @@ import { hexOpenType, HexOpenType } from "../../../utilities/commonTypes";
 import { roll2d10 } from "../../../utilities/utilities";
 import Game from "../../Game";
 import GameAction from "../../GameAction";
-import { observe } from "../decoy";
 import BaseState, { stateType } from "./BaseState";
 
 // Check for rain/snow before turn
@@ -51,11 +50,5 @@ export default class FireStartState extends BaseState {
     }, this.game)
     this.game.clearGameState()
     this.execute(action)
-    if (this.game.observeNeeded.length > 0) {
-      for (const c of this.game.observeNeeded) {
-        observe(this.game, c)
-      }
-      this.game.observeNeeded = []
-    }
   }
 }

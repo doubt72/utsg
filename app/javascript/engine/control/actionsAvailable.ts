@@ -7,6 +7,7 @@ import { gamePhaseType } from "../support/gamePhase"
 import Unit from "../Unit"
 import { showAbandon, showClearObstacles, showCrew, showEntrench, showAssaultEscape, showRepair } from "./assault"
 import { closeCombatCasualtyNeeded } from "./closeCombat"
+import { observe } from "./decoy"
 import { showLaySmoke, showLoadMove, showDropMove, showMoveEscape } from "./movement"
 import { isRandomDrop, isRandomDropFor } from "./randomDrop"
 import { reactionFireCheck } from "./reactionFire"
@@ -169,7 +170,15 @@ export default function actionsAvailable(game: Game, activePlayer: string, activ
       { type: "none", message: "game over" }, { type: "menu" }, { type: "replay" },
     ]
   }
-  if (active) { setState(game) }
+  if (active) {
+    if (game.observeNeeded.length > 0) {
+      for (const c of game.observeNeeded) {
+        observe(game, c)
+      }
+      game.observeNeeded = []
+    }
+    setState(game)
+  }
 
   if (game.phase === gamePhaseType.Deploy) {
     const select = currSelection(game, false)

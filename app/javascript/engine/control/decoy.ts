@@ -26,7 +26,9 @@ export function observeAction(game: Game, loc: Coordinate, counters: Counter[], 
       action, old_initiative: game.initiative,
       target: counters.map(t => {
         return {
-          x: loc.x, y: loc.y, id: t.unit.id, name: t.unit.name, status: t.unit.status
+          x: loc.x, y: loc.y, id: t.unit.id,
+          name: action === "observe" ? t.unit.name : t.unit.hiddenName,
+          status: t.unit.status
         }
       })
     }
@@ -89,4 +91,5 @@ export function observe(game: Game, loc: Coordinate) {
   }
   if (targets.length > 0) { observeAction(game, loc, targets, "observe") }
   if (decoys.length > 0) { observeAction(game, loc, decoys, "remove_decoy") }
+  game.observeNeeded = game.observeNeeded.filter(o => o.x !== loc.x || o.y !== loc.y)
 }
