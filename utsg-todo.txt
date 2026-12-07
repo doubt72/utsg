@@ -1,5 +1,5 @@
 Features/Bug Fixes
-  - Allow gun instensive fire
+  + Allow gun instensive fire
   - Move/Rush/Assault one unit button
   - Update SK roundel
   - Train AI opponent

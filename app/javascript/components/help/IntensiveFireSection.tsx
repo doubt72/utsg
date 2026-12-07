@@ -15,8 +15,7 @@ export default function IntensiveFireSection() {
         fire action, but all units so combined are marked as exhausted after firing.
       </p>
       <p>
-        Crewed weapons and area effect weapons (mortars and offboard artillery) may not intensive
-        fire.
+        Offboard artillery may not intensive fire.
       </p>
       <p>Additionaly penalties apply and are listed in the relevant parts of the fire section.</p>
     </div>

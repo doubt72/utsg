@@ -1,5 +1,8 @@
 # 0.175
 
+
+- Allow intensive fire of everything except radios (namely: mortars, guns, flamethrowers, satchel charges)
+- Updated South Korean roundel
 - Updated 310
 
 # 0.174

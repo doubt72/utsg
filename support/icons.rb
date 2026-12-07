@@ -3758,6 +3758,27 @@ File.open('isr.svg', 'w') do |file|
   file.puts footer
 end
 
+File.open('sk2.svg', 'w') do |file|
+  file.puts header
+  write_path([
+    ["M", 50, 50],
+    ["A", [10.5, 10.5], 180, [0, 1],
+     [-Math.sin(135.0 / 180 * Math::PI) * 42 + 50, Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [21, 21], 180, [0, 1],
+     [Math.sin(135.0 / 180 * Math::PI) * 42 + 50, -Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [10.5, 10.5], 180, [0, 0], [50, 50]],
+  ], file, true, 2, "#CD2E3A")
+  write_path([
+    ["M", 50, 50],
+    ["A", [10.5, 10.5], 180, [0, 1],
+     [-Math.sin(135.0 / 180 * Math::PI) * 42 + 50, Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [21, 21], 180, [0, 0],
+     [Math.sin(135.0 / 180 * Math::PI) * 42 + 50, -Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [10.5, 10.5], 180, [0, 0], [50, 50]],
+  ], file, true, 2, "#0047a0")
+  file.puts footer
+end
+
 File.open('sk.svg', 'w') do |file|
   file.puts header
   write_path([
@@ -3776,6 +3797,22 @@ File.open('sk.svg', 'w') do |file|
      [Math.sin(135.0 / 180 * Math::PI) * 42 + 50, -Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
     ["A", [10.5, 10.5], 180, [0, 0], [50, 50]],
   ], file, true, 2, "#0047a0")
+  write_path([
+    ["M", 50, 50],
+    ["A", [10.5, 10.5], 180, [0, 1],
+     [-Math.sin(135.0 / 180 * Math::PI) * 42 + 50, Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [21, 21], 180, [0, 1],
+     [Math.sin(135.0 / 180 * Math::PI) * 42 + 50, -Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [10.5, 10.5], 180, [0, 0], [50, 50]],
+  ], file, false, 3, "#FFF")
+  write_path([
+    ["M", 50, 50],
+    ["A", [10.5, 10.5], 180, [0, 1],
+     [-Math.sin(135.0 / 180 * Math::PI) * 42 + 50, Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [21, 21], 180, [0, 0],
+     [Math.sin(135.0 / 180 * Math::PI) * 42 + 50, -Math.cos(125.0 / 180 * Math::PI) * 42 + 50]],
+    ["A", [10.5, 10.5], 180, [0, 0], [50, 50]],
+  ], file, false, 3, "#FFF")
   file.puts footer
 end
 

@@ -56,7 +56,7 @@ export default function FireEffectsSection({ section }: SectionProps) {
         </li>
         <li>
           If firing area weapons (mortars, offboard artillery or satchel charges), infantry are
-          targeted separately from vehicles. For all of the infantry, use a single check for effect
+          targeted separately from vehicles. Use a single check for effect for all of the infantry
           (i.e., use the firepower chart as if it was an infantry attack but no modifiers. Critical
           hits do apply). Then for each fully-armored units, fire as targeted fire above (don&apos;t
           forget to halve firepower), but don&apos;t check for turret or hull hit, use lowest armor

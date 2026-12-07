@@ -614,7 +614,7 @@ export function canFire(unit: Unit | undefined, map: Map): boolean {
 export function canIntensiveFire(unit: Unit | undefined, map: Map): boolean {
   if (unit === undefined) { return false }
   if (!unit.isActivated) { return false }
-  if (unit.offBoard || unit.crewed || unit.areaFire) { return false }
+  if (unit.offBoard) { return false }
   return checkFire(unit, map)
 }
 
@@ -626,6 +626,7 @@ export function canReactionFire(unit: Unit | undefined, map: Map): boolean {
 
 export function canReactionIntensiveFire(unit: Unit | undefined, map: Map): boolean {
   if (unit === undefined) { return false }
+  if (unit.areaFire) { return false }
   return canIntensiveFire(unit, map)
 }
 
