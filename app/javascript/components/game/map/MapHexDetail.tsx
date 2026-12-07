@@ -4,7 +4,7 @@ import { Coordinate, streamType, terrainType } from "../../../utilities/commonTy
 import {
   bridgeStyle, escapeLayout, hexEdgeCoreStyle, hexEdgeDecorationStyle, hexEdgePath, railroadBedStyle, railroadBridgeStyle,
   railroadPath, railroadtieStyle, railroadTrackStyle, riverPath, riverStyle, roadEdgeStyle, roadOutlineStyle,
-  roadPath, roadRotate, roadStyle, victoryLayout
+  roadPath, roadRotate, roadStyle, sewerLayout, victoryLayout
 } from "../../../engine/support/hexLayout";
 import { hexHelpLayout } from "../../../engine/support/help";
 import { HelpOverlay } from "./HelpOverlay";
@@ -82,6 +82,12 @@ export default function MapHexDetail({
     )
   }
 
+  const sewer = () => {
+    const layout = sewerLayout(hex)
+    if (!layout) { return "" }
+    return <path d={layout.path} style={layout.style as object} />
+  }
+
   const victory = () => {
     const layout = victoryLayout(hex)
     if (!layout) { return "" }
@@ -132,6 +138,7 @@ export default function MapHexDetail({
       {railroadBottom()}
       {road()}
       {railroad()}
+      {sewer()}
       {outline}
       {edge()}
       {victory()}

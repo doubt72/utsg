@@ -41,6 +41,7 @@ describe("decoy", () => {
         [
           { type: "move" },
           { type: "assault_move" },
+          { type: "split_squad" },
           { type: "unselect" },
         ]
       )
@@ -92,6 +93,7 @@ describe("decoy", () => {
         [
           { type: "move" },
           { type: "assault_move" },
+          { type: "split_squad" },
           { type: "unselect" },
         ]
       )
@@ -141,6 +143,7 @@ describe("decoy", () => {
         [
           { type: "move" },
           { type: "assault_move" },
+          { type: "split_squad" },
           { type: "unselect" },
         ]
       )
@@ -187,6 +190,7 @@ describe("decoy", () => {
         [
           { type: "move" },
           { type: "assault_move" },
+          { type: "split_squad" },
           { type: "unselect" },
         ]
       )

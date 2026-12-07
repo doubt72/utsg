@@ -7,7 +7,7 @@ module Scenarios
     ALLIES = ["ussr"].freeze
     AXIS = ["ger"].freeze
     STATUS = "b"
-    VERSION = "0.7"
+    VERSION = "0.8"
 
     DATE = [1942, 10, 14].freeze
     LAYOUT = [15, 23, "x"].freeze
@@ -44,6 +44,16 @@ module Scenarios
         [6, :ussr_decoy_squad4_s],
         [2, :ussr_decoy_weapon0],
       ] },
+      "6": { list: [
+        :ussr_leader_5_1,
+        [4, :ussr_rifle_s],
+        [2, :ussr_smg_s],
+        :ussr_sc,
+        :ussr_dp_27,
+        :ussr_decoy_leader6,
+        [6, :ussr_decoy_squad4_s],
+        [2, :ussr_decoy_weapon0],
+      ] },
     }.freeze
 
     AXIS_UNITS = {
@@ -54,25 +64,32 @@ module Scenarios
         [2, :ger_pionier_s],
         [12, :ger_rifle_s],
         [4, :ger_sc],
-        [5, :ger_mg_34],
-        :ger_ft,
+        [6, :ger_mg_34],
+        [2, :ger_ft],
         :sniper5,
       ] },
       "3": { list: [
         :ger_leader_6_1,
-        :ger_leader_4_1,
+        [2, :ger_leader_4_1],
         [2, :ger_pionier_s],
         [8, :ger_rifle_s],
-        [4, :ger_sc],
+        [2, :ger_sc],
         :ger_ft,
-        [4, :ger_mg_34],
+        [4, :ger_mg_30t],
+      ] },
+      "5": { list: [
+        :ger_leader_5_1,
+        :ger_leader_4_1,
+        [4, :ger_rifle_s],
+        [2, :ger_sc],
+        [2, :ger_mg_30t],
       ] },
     }.freeze
 
     class << self
       def generate
         {
-          turns: 8,
+          turns: 7,
           first_deploy: 1,
           first_action: 2,
           date:,
@@ -122,21 +139,37 @@ module Scenarios
           axis_dir: 4.5,
           victory_hexes: [
             [6, 8, 1], [8, 3, 1], [3, 13, 1], [9, 14, 1], [12, 7, 1], [7, 19, 1], [2, 5, 2],
+            [3, 17, 1], [10, 15, 1],
           ],
           allied_setup: {
             "0" => [
               ["8-14", 0], ["7-14", "1-2"], ["6-14", "3-4"], ["5-14", "5-6"], ["4-14", "7-8"],
               ["3-14", "9-10"], ["2-14", "11-12"], ["1-14", "13-14"], ["*", "15-22"],
             ],
-            "2" => [[14, "*"], ["10-13", 22]],
-            "4" => [[14, "*"], ["10-13", 22]],
+            "2" => [
+              [14, "0-1"], [3, 2], ["13-14", 2], [14, "3-14"], [6, 15], [14, "15-16"], [5, 17],
+              [14, "17-21"], ["2-14", 22],
+            ],
+            "4" => [
+              [14, "0-1"], [3, 2], ["13-14", 2], [14, "3-14"], [6, 15], [14, "15-16"], [5, 17],
+              [14, "17-21"], ["2-14", 22],
+            ],
+            "6" => [
+              [14, "0-1"], [3, 2], ["13-14", 2], [14, "3-14"], [6, 15], [14, "15-16"], [5, 17],
+              [14, "17-21"], ["2-14", 22],
+            ],
           },
           axis_setup: {
             "0" => [
               ["0-6", 0], ["0-5", "1-2"], ["0-4", "3-4"], ["0-3", "5-6"], ["0-2", "7-8"],
               ["0-1", "9-10"], [0, "11-12"],
             ],
-            "3" => [[0, "0-8"]],
+            "3" => [
+              ["0-4", 0], [0, "1-10"],
+            ],
+            "5" => [
+              ["0-4", 0], [0, "1-10"],
+            ],
           },
           base_terrain: "u",
         }
@@ -182,7 +215,7 @@ module Scenarios
             { t: "b" },
             { t: "b" },
             { t: "o" },
-            { t: "o", r: { t: "t", d: [3, 6] } },
+            { t: "e", r: { t: "t", d: [3, 6] }, d: 1 },
             { t: "o", st: { sh: "s2", s: "u" }, d: 3 },
             { t: "o", rr: { d: [[6, 3]] } },
             { t: "o", st: { sh: "s2", s: "u" }, d: 3 },
@@ -192,7 +225,7 @@ module Scenarios
             { t: "x" },
             { t: "o" },
             { t: "o", r: { t: "t", d: [2, 6], c: "l", r: 2 } },
-            { t: "o", r: { t: "t", d: [1, 4, 5], c: "r", r: 2 } },
+            { t: "e", r: { t: "t", d: [1, 4, 5], c: "r", r: 2 }, d: 1 },
             { t: "o", st: { sh: "bs2", s: "u" }, d: 6 },
           ],
           [
@@ -406,7 +439,7 @@ module Scenarios
             { t: "o", r: { t: "t", d: [3, 5], c: "r", r: 2 } },
             { t: "o", st: { sh: "bs1", s: "u" }, d: 6 },
             { t: "o", st: { sh: "bc2", s: "u" }, d: 3 },
-            { t: "o", r: { t: "t", d: [1, 3, 4], c: "r", r: 2 } },
+            { t: "e", r: { t: "t", d: [1, 3, 4], c: "r", r: 2 }, d: 1 },
             { t: "o" },
             { t: "o", st: { sh: "bs1", s: "u" }, d: 6 },
             { t: "o", st: { sh: "bs4", s: "u" }, d: 6 },
@@ -439,7 +472,7 @@ module Scenarios
             { t: "o" },
             { t: "o", st: { sh: "bc2", s: "u" }, d: 6 },
             { t: "o", st: { sh: "bc4", s: "u" }, d: 3 },
-            { t: "o", r: { t: "t", d: [1, 4, 6], c: "l", r: 2 } },
+            { t: "e", r: { t: "t", d: [1, 4, 6], c: "l", r: 2 }, d: 1 },
             { t: "o", st: { sh: "bc3", s: "u" }, d: 6 },
             { t: "x" },
             { t: "o", r: { t: "t", d: [2, 6], c: "l", r: 2 } },

@@ -1,3 +1,10 @@
+# 0.176
+
+- Split/join decoy squads
+- Don't allow decoys to be deployed next to opponent units
+- Tweak buttons (remove resign when unit selected, squeeze move/rush/assault one/stack).
+- Updated 016 (and molotov cocktail fp 4 > 6)
+
 # 0.175
 
 - Split buttons for move/rush/assault to move one and move stack when multiselect possible

@@ -15,6 +15,7 @@ export default class Terrain {
   get baseAttr(): TerrainAttributes {
     return {
       o: { move: 1, hindrance: 0, cover: 0, los: false, vehicle: true,  gun: true,   name: "open" },
+      e: { move: 1, hindrance: 0, cover: 0, los: false, vehicle: true,  gun: true,   name: "open" },
       f: { move: 2, hindrance: 0, cover: 2, los: true,  vehicle: false, gun: "back", name: "forest" },
       b: { move: 2, hindrance: 1, cover: 0, los: false, vehicle: true,  gun: true,   name: "brush" },
       d: { move: 1, hindrance: 1, cover: 0, los: false, vehicle: true,  gun: true,   name: "orchard" },

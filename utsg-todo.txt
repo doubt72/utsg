@@ -1,7 +1,9 @@
 Features/Bug Fixes
-  + Allow gun instensive fire
-  + Move/Rush/Assault one unit button
-  + Update SK roundel
+  + Remove resignation button when unit selected / Squeeze buttons
+  + Prevent decoys from deploying near or with enemy units
+  + Allow decoy split/join
+  - Cancel displace only allows same hex to be selected
+  - Sniper/decoy uncovered animations simultaneous
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios

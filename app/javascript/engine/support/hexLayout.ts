@@ -72,7 +72,7 @@ export function orchardDisplay(hex: Hex): CircleLayout[] | false {
   return trees
 }
 
-export function craterDisplay(hex: Hex): PathLayout | false {
+export function craterLayout(hex: Hex): PathLayout | false {
   if (hex.baseTerrain !== terrainType.Crater) { return false }
   const inset = 24
   const inner = 12
@@ -81,7 +81,7 @@ export function craterDisplay(hex: Hex): PathLayout | false {
     "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
     hex.xCorner(3, inset), hex.yCorner(3, inset),
     "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
-    hex.xCorner(6, inset), hex.yCorner(6, inset)
+    hex.xCorner(6, inset), hex.yCorner(6, inset),
   ]
   let even = false
   for (let i = 0; i < 18; i++) {
@@ -101,7 +101,7 @@ export function craterDisplay(hex: Hex): PathLayout | false {
   }
 }
 
-export function caveDisplay(hex: Hex): PathLayout | false {
+export function caveLayout(hex: Hex): PathLayout | false {
   if (hex.baseTerrain !== terrainType.Cave) { return false }
   const inset = 20
   const path = [
@@ -109,11 +109,33 @@ export function caveDisplay(hex: Hex): PathLayout | false {
     "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
     hex.xCorner(3, inset), hex.yCorner(3, inset),
     "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
-    hex.xCorner(6, inset), hex.yCorner(6, inset)
+    hex.xCorner(6, inset), hex.yCorner(6, inset),
   ]
   return {
     path: path.join(" "), style: {
       fill: "rgba(96,72,48)", stroke: "rgb(0,0,0)", strokeWidth: 4,
+    }
+  }
+}
+
+export function sewerLayout(hex: Hex): PathLayout | false {
+  if (hex.baseTerrain !== terrainType.Sewer) { return false }
+  const dir = hex.direction
+  console.log(dir)
+  const inset = 50
+  const path = [
+    "M", hex.xCorner(dir, inset), hex.yCorner(dir, inset),
+    "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
+    hex.xCorner(normalDir(dir + 3), inset), hex.yCorner(normalDir(dir + 3), inset),
+    "A", hex.radius - inset, hex.radius - inset, 0, 1, 0,
+    hex.xCorner(dir, inset), hex.yCorner(dir, inset),
+    "L", hex.xCorner(normalDir(dir + 3), inset), hex.yCorner(normalDir(dir + 3), inset),
+    "M", hex.xCorner(normalDir(dir + 1.5), inset), hex.yCorner(normalDir(dir + 1.5), inset),
+    "L", hex.xCorner(normalDir(dir + 4.5), inset), hex.yCorner(normalDir(dir + 4.5), inset),
+  ]
+  return {
+    path: path.join(" "), style: {
+      fill: "#CCC", stroke: "#555", strokeWidth: 2,
     }
   }
 }

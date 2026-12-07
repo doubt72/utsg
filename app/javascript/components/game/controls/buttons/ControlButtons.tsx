@@ -51,10 +51,11 @@ export function AssaultMoveButton({ game, vertical, one, multi, callback }: Move
     callback()
   }
 
-  const text = `assault move ${ one ? "one " : "" }${ multi ? "stack " : "" }(3)`
+  let text = `${multi ? "" : "assault move "}${ one ? "one" : "" }${ multi ? "group " : "" }`
+  text += one ? "" : " (3)"
 
   return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveRushGlyph()}
-                                hotkey={!one ? "A" : ""} callback={submit} />
+                                hotkey={!one ? "A" : ""} callback={submit} left={one} right={multi} />
 }
 
 export function AssaultMoveClearButton({ game, vertical, callback }: ButtonProps) {
@@ -394,10 +395,11 @@ export function MoveButton({ game, vertical, one, multi, callback }: MoveButtonP
     callback()
   }
 
-  const text = `move ${ one ? "one " : "" }${ multi ? "stack " : "" }(2)`
+  let text = `${multi ? "" : "move "}${ one ? "one" : "" }${ multi ? "group " : "" }`
+  text += one ? "" : " (2)"
 
   return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveGlyph()}
-                                hotkey={!one ? "M" : ""} callback={submit} />
+                                hotkey={!one ? "M" : ""} callback={submit} left={one} right={multi} />
 }
 
 export function MoveFinishButton({ game, vertical, callback }: ButtonProps) {
@@ -680,10 +682,11 @@ export function RushButton({ game, vertical, one, multi, callback }: MoveButtonP
     callback()
   }
 
-  const text = `rush move ${ one ? "one " : "" }${ multi ? "stack " : "" }(2)`
+  let text = `${multi ? "" : "rush move "}${ one ? "one" : "" }${ multi ? "group " : "" }`
+  text += one ? "" : " (2)"
 
   return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveRushGlyph()}
-                                hotkey={!one ? "M" : ""} callback={submit} />
+                                hotkey={!one ? "M" : ""} callback={submit} left={one} right={multi} />
 }
 
 export function ShortMoveButton({ game, vertical, callback }: ButtonProps) {
@@ -805,6 +808,8 @@ interface StandardTooltipButtonProps {
   text: string,
   glyph: JSX.Element,
   hotkey: string,
+  left?: boolean,
+  right?: boolean,
   callback: () => void;
 }
 
@@ -839,7 +844,7 @@ function StandardButton({vertical, text, glyph, callback}: StandardButtonProps) 
   )
 }
 
-function StandardTooltipButton({vertical, text, glyph, hotkey, callback}: StandardTooltipButtonProps) {
+function StandardTooltipButton({vertical, text, glyph, hotkey, left, right, callback}: StandardTooltipButtonProps) {
   const submit = () => { callback() }
 
   const onSubmit = (e: FormEvent) => {
@@ -879,6 +884,10 @@ function StandardTooltipButton({vertical, text, glyph, hotkey, callback}: Standa
     </Tooltip>
   )
 
+  let classes = "custom-button nowrap"
+  if (left) { classes += " normal-button button-left" }
+  if (right) { classes += " button-right" }
+
   return (
     <form onSubmit={onSubmit}>
       <div className="mb025em">
@@ -889,8 +898,8 @@ function StandardTooltipButton({vertical, text, glyph, hotkey, callback}: Standa
               {glyph}
             </button>
           </OverlayTrigger> :
-          <button type="submit" className="custom-button nowrap">
-            {glyph} {text} {
+          <button type="submit" className={classes}>
+            {right ? "" : glyph} {text} {
               hk !== "" ?
                 <span className={`button-hotkey${hk === "A" ? " ml025em": ""}`}>
                   {hkstring()}

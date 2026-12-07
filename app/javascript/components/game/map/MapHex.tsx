@@ -3,8 +3,8 @@ import Hex from "../../../engine/Hex";
 import {
   buildingDisplay, hexElevationContinuous, hexElevation, hexBackground, hexTerrainPattern, orchardDisplay,
   hexTerrainCircle, hexTerrainContinuous,
-  craterDisplay,
-  caveDisplay,
+  craterLayout,
+  caveLayout,
 } from "../../../engine/support/hexLayout";
 
 interface MapHexProps {
@@ -38,11 +38,11 @@ export default function MapHex({ hex }: MapHexProps) {
         </g>
       )
     }
-    const crater = craterDisplay(hex)
+    const crater = craterLayout(hex)
     if (crater) {
       return <path d={crater.path} style={crater.style as object} />
     }
-    const cave = caveDisplay(hex)
+    const cave = caveLayout(hex)
     if (cave) {
       return <path d={cave.path} style={cave.style as object} />
     }

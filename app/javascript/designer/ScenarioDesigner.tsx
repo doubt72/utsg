@@ -270,7 +270,7 @@ export default function ScenarioDesigner() {
       } else if (selectionType.set === "terrain") {
         delete hex.st
         hex.t = selectionType.terrain
-        if (hex.t === "d") { hex.d = selectionType.dir } else { delete hex.d }
+        if (["d", "e"].includes(hex.t)) { hex.d = selectionType.dir } else { delete hex.d }
         pushDesignStack(
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack

@@ -39,6 +39,18 @@ export default class DeployState extends BaseState {
       this.game.scenario.alliedReinforcements[this.turn][this.key].counter :
       this.game.scenario.axisReinforcements[this.turn][this.key].counter
     const unit = uf as Unit
+    if (!unit.isFeature && unit.decoy) {
+      for (const c of this.map.countersAt(hex.coord)) {
+        if (c.hasFeature && c.feature.type === featureType.Mines) { return hexOpenType.Closed }
+        if (c.hasUnit && !this.samePlayer(c.unit)) { return hexOpenType.Closed }
+      }
+      for (const h of this.map.hexNeighbors(hex.coord)) {
+        if (!h) { continue }
+        for (const c of this.map.countersAt(h.coord)) {
+          if (c.hasUnit && !this.samePlayer(c.unit)) { return hexOpenType.Closed }
+        }
+      }
+    }
     if (!hex.terrain.move && !hex.road && !hex.railroad) { return false }
     if (!hex.terrain.vehicle && !(hex.road && hex.roadType !== roadType.Path) && !uf.isFeature &&
         unit.isVehicle) {
@@ -95,7 +107,11 @@ export default class DeployState extends BaseState {
             !(last.leader && unit.baseMovement < 0)) {
           rc = hexOpenType.Open
         } else {
-          rc = hexOpenType.Red
+          if (unit.decoy && last && last.decoy && last.canCarrySupport) {
+            rc = hexOpenType.Open
+          } else {
+            rc = hexOpenType.Red
+          }
         }
       }
       return rc

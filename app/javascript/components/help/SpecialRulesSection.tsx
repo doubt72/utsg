@@ -37,10 +37,10 @@ export default function SpecialRulesSection({ section }: SectionProps) {
         decoy weapons can&apos;t be picked up or dropped, special move or assault actions can&apos;t
         be performed by decoys (e.g., entrenching or laying smoke). Decoys cannot move into victory
         hexes or mines (but can assault move into mines, since the attack is not triggered. Assault
-        moves into victory hexes is forbidden, however). Decoys also cannot fire, or be split after
-        deployment. As is implied above, decoys do trigger sniper checks. Note that doing any action
-        a decoy can&apos;t do that does&apos;t explicitly reveal a unit will implicitly reveal that
-        a unit is not a decoy to your opponent.
+        moves into victory hexes is forbidden, however). Decoys also cannot fire. As is implied
+        above, decoys do trigger sniper checks. Note that doing any action a decoy can&apos;t do
+        that does&apos;t explicitly reveal a unit will implicitly reveal that a unit is not a decoy
+        to your opponent. Decoy teams can be joined, but only if they match the other team.
       </p>
       <h3>{section}.2. Random Drop Deployment</h3>
       <p>

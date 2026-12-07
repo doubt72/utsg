@@ -277,7 +277,7 @@ module Utility
             lu = {}
             %w[fin nsp rsp ussr].each do |c|
               lu[:"#{c}_mc"] = {
-                c:, t: "sw", n: "Molotov Cocktail", y: 39, i: "explosive", f: 4, r: 1, v: 0,
+                c:, t: "sw", n: "Molotov Cocktail", y: 39, i: "explosive", f: 6, r: 1, v: 0,
                 s: 1, o: {
                   i: 1, x: 1, t: 1, sn: 1, e: 1,
                 },

@@ -2,6 +2,6 @@
 
 module Utility
   class Server
-    VERSION = "0.175"
+    VERSION = "0.176"
   end
 end

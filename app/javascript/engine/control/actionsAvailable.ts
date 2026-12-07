@@ -579,7 +579,6 @@ function addUndo(game: Game, activePlayer: string, actions: GameControl[]) {
 }
 
 function canSplit(unit: Unit, map: Map): boolean {
-  if (unit.decoy) { return false }
   if (unit.pinned || unit.isBroken) { return false }
   if (unit.type !== unitType.Squad) { return false }
   if (unit.parent) { return false }
@@ -588,13 +587,13 @@ function canSplit(unit: Unit, map: Map): boolean {
 }
 
 function canJoin(unit: Unit, map: Map): boolean {
-  if (unit.decoy) { return false }
   if (unit.pinned || unit.isBroken) { return false }
   if (!unit.isSplit) { return false }
   if (unit.parent) { return false }
   if (contact(unit, map)) { return false }
   const counters = map.countersAt(map.locForId(unit.id) as Coordinate)
   for (const c of counters) {
+    if (c.unit.decoy && (!unit.decoy || c.unit.baseMovement !== unit.baseMovement)) { continue }
     if (c.unit.id === unit.id) { continue }
     if (!c.hasUnit || c.unit.pinned || c.unit.isBroken) { continue }
     if (!c.unit.isSplit || c.unit.parent || c.unit.name !== unit.name) { continue }

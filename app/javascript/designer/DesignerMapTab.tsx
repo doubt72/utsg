@@ -104,6 +104,7 @@ export default function DesignerMapTab({
             <option key={"v"} value={"v"}>cave</option>
             <option key={"w"} value={"w"}>water</option>
             <option key={"y"} value={"y"}>shallow water</option>
+            <option key={"e"} value={"e"}>sewer</option>
           </select>
         </div>
         <div className="ml1em unselectable" style={{width: "70px"}}>

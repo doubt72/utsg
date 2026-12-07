@@ -318,7 +318,8 @@ export default function GameControls({
       {controls}
       {specialRules}
       <div className="flex-fill"></div>
-      { (game.state !== "in_progress" || game.currentUser !== localStorage.getItem("username")) ? "" :
+      { (game.state !== "in_progress" || game.currentUser !== localStorage.getItem("username") ||
+         game.scenario.map.selection ) ? "" :
         game.resignationLevel > 0 ?
         <div className={ `${vertical ? "flex-vertical" : "flex"} nowrap` }>
           { vertical ? "" :
