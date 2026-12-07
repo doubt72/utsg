@@ -6,7 +6,7 @@ import {
   roundedRectangle, selectColor, StatusLayout, SVGStyle, targetSelectColor
 } from "../../utilities/graphics"
 import {
-  canAssaultMove, canFire, canIntensiveFire, canMove, canReactionFire, canReactionIntensiveFire,
+  canAssaultMove, canFire, canIntensiveFire, canMove, canMultiAssault, canMultiMove, canMultiRush, canReactionFire, canReactionIntensiveFire,
   canRout, canRush
 } from "../control/actionsAvailable"
 import { showClearObstacles, showEntrench } from "../control/assault"
@@ -277,14 +277,26 @@ export function counterActionButtons(
         const x2 = x + rc.length * boxWidth
         const move = iconSymbols("move")
         if (canMove(counter.unit, map)) {
-          rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "move" })
+          if (canMultiMove(map)) {
+            rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "move_all" })
+          } else {
+            rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "move" })
+          }
         } else if (canRush(counter.unit, map)) {
-          rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "rush" })
+          if (canMultiRush(map)) {
+            rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "rush_all" })
+          } else {
+            rc.push({ x: x2, color: actionGreen(), text: move, tColor: "#FFF", action: "rush" })
+          }
         }
         const x3 = x + rc.length * boxWidth
         const assault = iconSymbols("assault")
         if (canAssaultMove(counter.unit)) {
-          rc.push({ x: x3, color: actionBlue(), text: assault, tColor: "#FFF", action: "assault_move" })
+          if (canMultiAssault(map)) {
+            rc.push({ x: x3, color: actionBlue(), text: assault, tColor: "#FFF", action: "assault_move_all" })
+          } else {
+            rc.push({ x: x3, color: actionBlue(), text: assault, tColor: "#FFF", action: "assault_move" })
+          }
         }
         const x4 = x + rc.length * boxWidth
         const rout = iconSymbols("rout")

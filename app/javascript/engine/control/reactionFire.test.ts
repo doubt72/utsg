@@ -655,6 +655,7 @@ describe("reaction fire attacks", () => {
     organizeStacks(map)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(unit2.selected).toBe(true)
 
@@ -746,6 +747,7 @@ describe("reaction fire attacks", () => {
     organizeStacks(map)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(unit2.selected).toBe(true)
 
@@ -1357,6 +1359,7 @@ describe("reaction fire attacks", () => {
     organizeStacks(map)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(unit1.selected).toBe(true)
     expect(unit2.selected).toBe(true)
@@ -1650,6 +1653,7 @@ describe("reaction fire attacks", () => {
     organizeStacks(map)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)

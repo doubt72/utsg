@@ -168,7 +168,8 @@ export function actionButtonHelpLayout(
     overstack_reduce: "eliminate unit", breakdown: "breakdown check",
     assault_move_clear: "clear obstacle", assault_move_entrench: "entrench",
     assault_move_finish: "done assault moving", move_finish: "done moving",
-    move_undo: "undo last move",
+    move_undo: "undo last move", move_all: "move", rush_all: "rush",
+    assault_move_all: "assault move",
   }[type] ?? ""
   return mapHelpLayout(loc, max, [text], scale)
 }

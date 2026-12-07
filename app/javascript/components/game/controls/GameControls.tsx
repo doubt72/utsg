@@ -217,6 +217,10 @@ export default function GameControls({
         return <SniperButton game={game} key={i} callback={callAllBack} vertical={vertical} />
       } else if (a.type === "move") {
         return <MoveButton game={game} key={i} callback={callAllBack} vertical={vertical} />
+      } else if (a.type === "move_one") {
+        return <MoveButton game={game} key={i} callback={callAllBack} vertical={vertical} one={true} />
+      } else if (a.type === "move_all") {
+        return <MoveButton game={game} key={i} callback={callAllBack} vertical={vertical} multi={true} />
       } else if (a.type === "move_undo") {
         return <CancelMoveButton game={game} key={i} callback={callAllBack} vertical={vertical} />
       } else if (a.type === "move_finish") {
@@ -235,8 +239,16 @@ export default function GameControls({
         return <BreakdownButton game={game} key={i} callback={callAllBack} vertical={vertical} />
       } else if (a.type === "rush") {
         return <RushButton game={game} key={i} callback={callAllBack} vertical={vertical} />
+      } else if (a.type === "rush_one") {
+        return <RushButton game={game} key={i} callback={callAllBack} vertical={vertical} one={true} />
+      } else if (a.type === "rush_all") {
+        return <RushButton game={game} key={i} callback={callAllBack} vertical={vertical} multi={true} />
       } else if (a.type === "assault_move") {
         return <AssaultMoveButton game={game} key={i} callback={callAllBack} vertical={vertical} />
+      } else if (a.type === "assault_move_one") {
+        return <AssaultMoveButton game={game} key={i} callback={callAllBack} vertical={vertical} one={true} />
+      } else if (a.type === "assault_move_all") {
+        return <AssaultMoveButton game={game} key={i} callback={callAllBack} vertical={vertical} multi={true} />
       } else if (a.type === "assault_move_finish") {
         return <AssaultMoveFinishButton game={game} key={i} callback={callAllBack} vertical={vertical} />
       } else if (a.type === "assault_move_escape") {

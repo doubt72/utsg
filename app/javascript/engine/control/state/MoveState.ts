@@ -74,30 +74,6 @@ export default class MoveState extends BaseState {
     ]
     units.forEach(u => {
       initialSelection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
-    })
-    if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
-      for (const c of this.map.countersAt(hex)) {
-        if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
-        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
-        if (c.unit.currentMovement < 1) { continue }
-        if (selection.unit.isActivated && !c.unit.isActivated) { continue }
-        if (selection.unit.isNormal && c.unit.isActivated) { continue }
-        if (selection.unit.isNormal && c.unit.isTired) { continue }
-        if (selection.unit.isTired && !c.unit.isTired) { continue }
-        let found = selection.unit.id === c.unit.id
-        for (const u of units) {
-          if (u.unit.id === c.unit.id) {
-            found = true
-            break
-          }
-        }
-        if (!found) {
-          units.push(c)
-          for (const cc of c.children) { units.push(cc) }
-        }
-      }
-    }
-    units.forEach(u => {
       allSelection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
       this.map.select(u.unit)
     })
@@ -116,6 +92,30 @@ export default class MoveState extends BaseState {
     this.loading = false
     this.escaping = false
     if (canSelect) { game.openOverlay = game.scenario.map.hexAt(hex) }
+  }
+
+  multiselect() {
+    const selection = this.initialSelection[0].counter
+    const hex = selection.hex as Coordinate
+    const units = []
+    if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
+      for (const c of this.map.countersAt(hex)) {
+        if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
+        if (c.unit.selected || c.unit.id === selection.unit.id) { continue }
+        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
+        if (c.unit.currentMovement < 1) { continue }
+        if (selection.unit.isActivated && !c.unit.isActivated) { continue }
+        if (selection.unit.isNormal && c.unit.isActivated) { continue }
+        if (selection.unit.isNormal && c.unit.isTired) { continue }
+        if (selection.unit.isTired && !c.unit.isTired) { continue }
+        units.push(c)
+        for (const cc of c.children) { units.push(cc) }
+      }
+    }
+    units.forEach(u => {
+      this.selection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
+      this.map.select(u.unit)
+    })
   }
 
   get lastPath() { return this.path[this.path.length - 1] }

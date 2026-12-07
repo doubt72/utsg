@@ -187,6 +187,7 @@ describe("assault movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new AssaultState(game))
+    game.assaultState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
@@ -288,6 +289,7 @@ describe("assault movement", () => {
     map.addCounter(new Coordinate(3, 2), unit4)
 
     game.setGameState(new AssaultState(game))
+    game.assaultState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
@@ -325,6 +327,7 @@ describe("assault movement", () => {
     map.addCounter(oloc, unit6)
 
     game.setGameState(new AssaultState(game))
+    game.assaultState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.assaultState.doneSelect).toBe(false)
@@ -459,6 +462,7 @@ describe("assault movement", () => {
     map.select(unit)
 
     game.setGameState(new AssaultState(game))
+    game.assaultState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
 

@@ -524,6 +524,7 @@ describe("movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.moveState.doneSelect).toBe(false)
     expect(game.moveState.smoke).toBe(false)
@@ -599,6 +600,7 @@ describe("movement", () => {
     map.addCounter(new Coordinate(3, 2), unit4)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)
@@ -710,6 +712,7 @@ describe("movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.moveState.doneSelect).toBe(false)
     expect(game.moveState.smoke).toBe(false)
@@ -797,6 +800,7 @@ describe("movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
 
@@ -3383,6 +3387,7 @@ describe("movement", () => {
     map.select(unit)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
 
@@ -3424,6 +3429,7 @@ describe("movement", () => {
     map.select(unit)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
 
@@ -3577,6 +3583,7 @@ describe("movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
     expect(game.moveState.doneSelect).toBe(false)

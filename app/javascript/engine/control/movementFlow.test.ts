@@ -112,6 +112,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(actionsAvailable(game, "two")).toStrictEqual(
       [
@@ -477,6 +478,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(actionsAvailable(game, "two")).toStrictEqual(
       [
@@ -591,6 +593,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(actionsAvailable(game, "two")).toStrictEqual(
       [
@@ -698,6 +701,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(actionsAvailable(game, "two")).toStrictEqual(
       [
@@ -983,6 +987,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.moveState.selection.length).toBe(2)
 
@@ -1109,6 +1114,7 @@ describe("movement flow", () => {
     map.select(test1)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(actionsAvailable(game, "two")).toStrictEqual(
       [

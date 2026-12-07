@@ -27,8 +27,11 @@ export function executeContextAction(
     game.fireState.sponsonToggle()
   } else if (type === "fire_smoke") {
     game.fireState.smokeToggle()
-  } else if (type === "move" || type === "rush") {
+  } else if (type === "move" || type === "rush" || type === "move_one" || type === "rush_one") {
     game.setGameState(new MoveState(game))
+  } else if (type === "move_all" || type === "rush_all") {
+    game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
   } else if (type === "join_squad") {
     game.join()
   } else if (type === "split_squad") {
@@ -44,8 +47,11 @@ export function executeContextAction(
   } else if (type === "move_smoke_toggle") {
     game.moveState.smokeToggle()
     game.closeOverlay = true
-  } else if (type === "assault_move") {
+  } else if (type === "assault_move" || type === "assault_move_one") {
     game.setGameState(new AssaultState(game))
+  } else if (type === "assault_move_all") {
+    game.setGameState(new AssaultState(game))
+    game.assaultState.multiselect()
   } else if (type === "assault_move_clear") {
     game.assaultState.clear()
   } else if (type === "assault_move_entrench") {
@@ -91,6 +97,8 @@ export function translateAction(game: Game, target: CounterSelectionTarget | und
     intensive_fire: "intensive fire",
     morale_check: "check morale",
     move: "move",
+    move_one: "move this",
+    move_all: "move stack",
     move_undo: "undo move",
     move_finish: "done move",
     move_rotate_toggle: "toggle rotate",
@@ -99,7 +107,11 @@ export function translateAction(game: Game, target: CounterSelectionTarget | und
     move_smoke_toggle: "smoke", // or cancel smoke
     breakdown: "check breakdown",
     rush: "rush",
+    rush_one: "rush this",
+    rush_all: "rush stack",
     assault_move: "assault move",
+    assault_move_one: "assault move this",
+    assault_move_all: "assault move stack",
     assault_move_finish: "done move",
     assault_move_clear: "clear",
     assault_move_entrench: "entrench",

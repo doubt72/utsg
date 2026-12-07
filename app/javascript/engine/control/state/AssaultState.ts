@@ -60,27 +60,6 @@ export default class AssaultState extends BaseState {
       this.initialSelection.push({
         x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u
       })
-    })
-    if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
-      for (const c of this.map.countersAt(hex)) {
-        if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
-        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
-        if (c.unit.currentMovement < 1 || c.unit.isActivated) { continue }
-        if (c.unit.playerNation !== selection.unit.playerNation) { continue }
-        let found = selection.unit.id === c.unit.id
-        for (const u of units) {
-          if (u.unit.id === c.unit.id) {
-            found = true
-            break
-          }
-        }
-        if (!found) {
-          units.push(c)
-          for (const cc of c.children) { units.push(cc) }
-        }
-      }
-    }
-    units.forEach(u => {
       this.selection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
       this.map.select(u.unit)
     })
@@ -94,6 +73,27 @@ export default class AssaultState extends BaseState {
     this.chooseRepair = false;
     this.chooseCrew = false;
     game.refreshCallback(game)
+  }
+
+  multiselect() {
+    const selection = this.initialSelection[0].counter
+    const hex = selection.hex as Coordinate
+    const units = []
+    if (selection.unit.canCarrySupport && selection.unit.parent === undefined) {
+      for (const c of this.map.countersAt(hex)) {
+        if (!c.hasUnit || !c.unit.canCarrySupport || c.unit.parent !== undefined) { continue }
+        if (c.unit.selected || c.unit.id === selection.unit.id) { continue }
+        if (c.unit.pinned || c.unit.isBroken || c.unit.isExhausted) { continue }
+        if (c.unit.currentMovement < 1 || c.unit.isActivated) { continue }
+        if (c.unit.playerNation !== selection.unit.playerNation) { continue }
+        units.push(c)
+        for (const cc of c.children) { units.push(cc) }
+      }
+    }
+    units.forEach(u => {
+      this.selection.push({ x: hex.x, y: hex.y, id: u.unit.id, name: u.unit.name, counter: u })
+      this.map.select(u.unit)
+    })
   }
 
   get lastPath() { return this.path[this.path.length - 1] }

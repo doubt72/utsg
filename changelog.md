@@ -1,6 +1,6 @@
 # 0.175
 
-
+- Split buttons for move/rush/assault to move one and move stack when multiselect possible
 - Allow intensive fire of everything except radios (namely: mortars, guns, flamethrowers, satchel charges)
 - Updated South Korean roundel
 - Updated 310

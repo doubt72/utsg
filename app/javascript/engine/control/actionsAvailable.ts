@@ -301,9 +301,30 @@ function addMainPhaseActions(game: Game, actions: GameControl[]): void {
   } else {
     if (canFire(selection, map)) { actions.push({ type: "fire" }) }
     if (canIntensiveFire(selection, map)) { actions.push({ type: "intensive_fire" }) }
-    if (canMove(selection, map)) { actions.push({ type: "move" }) }
-    if (canRush(selection, map)) { actions.push({ type: "rush" }) }
-    if (canAssaultMove(selection)) { actions.push({ type: "assault_move" }) }
+    if (canMove(selection, map)) {
+      if (canMultiMove(map)) {
+        actions.push({ type: "move_one" })
+        actions.push({ type: "move_all" })
+      } else {
+        actions.push({ type: "move" })
+      }
+    }
+    if (canRush(selection, map)) {
+      if (canMultiRush(map)) {
+        actions.push({ type: "rush_one" })
+        actions.push({ type: "rush_all" })
+      } else {
+        actions.push({ type: "rush" })
+      }
+    }
+    if (canAssaultMove(selection)) {
+      if (canMultiAssault(map)) {
+        actions.push({ type: "assault_move_one" })
+        actions.push({ type: "assault_move_all" })
+      } else {
+        actions.push({ type: "assault_move" })
+      }
+    }
     if (canRout(selection)) { actions.push({ type: "rout" }) }
     if (canSplit(selection, map)) { actions.push({ type: "split_squad" }) }
     if (canJoin(selection, map)) { actions.push({ type: "join_squad" }) }
@@ -652,6 +673,21 @@ export function canMove(unit: Unit | undefined, map: Map): boolean {
   return true
 }
 
+export function canMultiMove(map: Map): boolean {
+  const selection = map.selection
+  if (!selection) { return false }
+  const loc = selection.hex
+  if (!loc) { return false }
+  let check = false
+  for (const c of map.countersAt(loc)) {
+    if (c.hasUnit && canMove(c.unit, map)) {
+      if (check) { return true }
+      check = true
+    }
+  }
+  return false
+}
+
 export function canRush(unit: Unit | undefined, map: Map): boolean {
   if (unit === undefined) { return false }
   if (!canMoveAny(unit)) { return false }
@@ -664,6 +700,21 @@ export function canRush(unit: Unit | undefined, map: Map): boolean {
   return true
 }
 
+export function canMultiRush(map: Map): boolean {
+  const selection = map.selection
+  if (!selection) { return false }
+  const loc = selection.hex
+  if (!loc) { return false }
+  let check = false
+  for (const c of map.countersAt(loc)) {
+    if (c.hasUnit && canRush(c.unit, map)) {
+      if (check) { return true }
+      check = true
+    }
+  }
+  return false
+}
+
 export function canAssaultMove(unit?: Unit): boolean {
   if (unit === undefined) { return false }
   if (!canMoveAny(unit)) { return false }
@@ -672,6 +723,21 @@ export function canAssaultMove(unit?: Unit): boolean {
   if (unit.canCarrySupport && unit.children.length > 0 &&
       unit.children[0].baseMovement + unit.currentMovement <= 0) { return false }
   return true
+}
+
+export function canMultiAssault(map: Map): boolean {
+  const selection = map.selection
+  if (!selection) { return false }
+  const loc = selection.hex
+  if (!loc) { return false }
+  let check = false
+  for (const c of map.countersAt(loc)) {
+    if (c.hasUnit && canAssaultMove(c.unit)) {
+      if (check) { return true }
+      check = true
+    }
+  }
+  return false
 }
 
 export function canRout(unit?: Unit): boolean {

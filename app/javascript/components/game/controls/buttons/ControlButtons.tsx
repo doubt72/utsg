@@ -24,7 +24,15 @@ import { randomDrop } from "../../../../engine/control/randomDrop";
 interface ButtonProps {
   game: Game,
   vertical: boolean,
-  callback: () => void;
+  callback: () => void,
+}
+
+interface MoveButtonProps {
+  game: Game,
+  vertical: boolean,
+  one?: boolean,
+  multi?: boolean,
+  callback: () => void,
 }
 
 export function AssaultMoveAbandonButton({ game, vertical, callback }: ButtonProps) {
@@ -36,14 +44,17 @@ export function AssaultMoveAbandonButton({ game, vertical, callback }: ButtonPro
   return <StandardButton vertical={vertical} text="abandon vehicle" glyph={<BoxArrowDown />} callback={submit} />
 }
 
-export function AssaultMoveButton({ game, vertical, callback }: ButtonProps) {
+export function AssaultMoveButton({ game, vertical, one, multi, callback }: MoveButtonProps) {
   const submit = () => {
     game.setGameState(new AssaultState(game))
+    if (multi) { game.assaultState.multiselect() }
     callback()
   }
 
-  return <StandardTooltipButton vertical={vertical} text="assault move (3)" glyph={MoveRushGlyph()} hotkey={"A"}
-                                callback={submit} />
+  const text = `assault move ${ one ? "one " : "" }${ multi ? "stack " : "" }(3)`
+
+  return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveRushGlyph()}
+                                hotkey={!one ? "A" : ""} callback={submit} />
 }
 
 export function AssaultMoveClearButton({ game, vertical, callback }: ButtonProps) {
@@ -376,14 +387,17 @@ export function MoraleCheckButton({ game, vertical, callback }: ButtonProps) {
                                 callback={submit} />
 }
 
-export function MoveButton({ game, vertical, callback }: ButtonProps) {
+export function MoveButton({ game, vertical, one, multi, callback }: MoveButtonProps) {
   const submit = () => {
     game.setGameState(new MoveState(game))
+    if (multi) { game.moveState.multiselect() }
     callback()
   }
 
-  return <StandardTooltipButton vertical={vertical} text="move (2)" glyph={MoveGlyph()} hotkey={"M"}
-                                callback={submit} />
+  const text = `move ${ one ? "one " : "" }${ multi ? "stack " : "" }(2)`
+
+  return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveGlyph()}
+                                hotkey={!one ? "M" : ""} callback={submit} />
 }
 
 export function MoveFinishButton({ game, vertical, callback }: ButtonProps) {
@@ -659,14 +673,17 @@ export function RoutEliminateButton({ game, vertical, callback }: ButtonProps) {
   return <StandardButton vertical={vertical} text="eliminate unit" glyph={RoutGlyph()} callback={submit} />
 }
 
-export function RushButton({ game, vertical, callback }: ButtonProps) {
+export function RushButton({ game, vertical, one, multi, callback }: MoveButtonProps) {
   const submit = () => {
     game.setGameState(new MoveState(game))
+    if (multi) { game.moveState.multiselect() }
     callback()
   }
 
-  return <StandardTooltipButton vertical={vertical} text="rush (2)" glyph={MoveRushGlyph()} hotkey={"M"}
-                                callback={submit} />
+  const text = `rush move ${ one ? "one " : "" }${ multi ? "stack " : "" }(2)`
+
+  return <StandardTooltipButton vertical={vertical} text={text} glyph={MoveRushGlyph()}
+                                hotkey={!one ? "M" : ""} callback={submit} />
 }
 
 export function ShortMoveButton({ game, vertical, callback }: ButtonProps) {
@@ -833,7 +850,7 @@ function StandardTooltipButton({vertical, text, glyph, hotkey, callback}: Standa
   const hk = localStorage.getItem("hotkeys") ?? ""
 
   useEffect(() => {
-    if (hk !== "") {
+    if (hk !== "" && hotkey !== "") {
       const hotKeyListener = (e: KeyboardEvent) => {
         if ((e.key === hotkey.toLowerCase() && hk === "A" && document.activeElement?.tagName !== "INPUT") ||
             (e.key === hotkey.toLowerCase() && e.ctrlKey && hk === "C")) {
@@ -851,7 +868,7 @@ function StandardTooltipButton({vertical, text, glyph, hotkey, callback}: Standa
   }, [])
 
   const hkstring = () => {
-    if (hk === "") { return "" }
+    if (hk === "" || hotkey === "") { return "" }
     if (hk === "C") { return ` ^${hotkey}` }
     if (hk === "A") { return `${hotkey}` }
   }

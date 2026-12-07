@@ -240,6 +240,7 @@ describe("rush movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.moveState.doneSelect).toBe(false)
     expect(game.moveState.smoke).toBe(false)
@@ -316,6 +317,7 @@ describe("rush movement", () => {
     map.addCounter(loc, unit2)
 
     game.setGameState(new MoveState(game))
+    game.moveState.multiselect()
 
     expect(game.gameState?.selection.length).toBe(2)
 

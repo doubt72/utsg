@@ -1,7 +1,7 @@
 Features/Bug Fixes
   + Allow gun instensive fire
-  - Move/Rush/Assault one unit button
-  - Update SK roundel
+  + Move/Rush/Assault one unit button
+  + Update SK roundel
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios
