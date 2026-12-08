@@ -1,7 +1,5 @@
 Features/Bug Fixes
-  + Sniper/decoy uncovered animations simultaneous
-  + Bug where wrong hex somehow observed?
-  - Cancel displace only allows same hex to be selected
+  + Cancel displace only allows same hex to be selected
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios

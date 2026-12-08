@@ -145,7 +145,7 @@ export default function MoveTrackOverlay({
     setHexTrack(track)
   }, [
     map.game?.actionPathLength, map.game?.actionPathDir, map.game?.actionTurretDir,
-    map.game?.lastActionIndex, map.game?.replayIndex,
+    map.game?.lastActionIndex, map.game?.replayIndex, map.game?.fireDisplaceState?.path?.length, 
   ])
 
   useEffect(() => {
@@ -209,7 +209,7 @@ export default function MoveTrackOverlay({
     }))
   }, [
     map.game?.actionPathLength, map.game?.actionPathDir, map.game?.actionTurretDir, yOffset, xOffset, scale, mapScale,
-    map.game?.lastActionIndex, map.rotated, map.game?.replayIndex,
+    map.game?.lastActionIndex, map.rotated, map.game?.replayIndex, map.game?.fireDisplaceState?.path?.length,
   ])
 
   const track = () => {
