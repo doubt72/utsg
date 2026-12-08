@@ -8,8 +8,8 @@ const terms: GlossaryData[] = [
     name: "Dice",
     desc: (
       <>
-        Six-sided dice (d6) are used to determine directions.  Everything else uses
-        ten-sided dice (d10), numbered one to ten.
+        Six-sided dice (d6) are used to determine directions. Everything else uses ten-sided dice
+        (d10), numbered one to ten.
       </>
     ),
   },
@@ -17,7 +17,7 @@ const terms: GlossaryData[] = [
     name: "Elevation",
     desc: (
       <>
-        the height of terrain; affects movement, <strong>firing</strong>, and{" "}
+        the height of terrain; affects <strong>movement</strong>, <strong>firing</strong>, and{" "}
         <strong>line-of-sight</strong>.
       </>
     ),
@@ -97,11 +97,21 @@ const terms: GlossaryData[] = [
     ),
   },
   {
+    name: "Spotting",
+    desc: (
+      <>
+        units that <strong>fire</strong> at the same hex (and aren&apos;t otherwise disrupted) can
+        get a bonus to targeting.  Only applies to ranged weapons, excluding weapons that get
+        no gun handling bonus, and also radios.
+      </>
+    ),
+  },
+  {
     name: "Action",
     desc: (
       <>
         something the player can order a <strong>unit</strong> or a collection of units to do, such
-        as moving, <strong>firing</strong>, <strong>routing</strong>, etc.
+        as <strong>moving</strong>, <strong>firing</strong>, <strong>routing</strong>, etc.
       </>
     ),
   },
@@ -110,7 +120,7 @@ const terms: GlossaryData[] = [
     desc: (
       <>
         the &quot;<strong>movement</strong>&quot; value of <strong>infantry weapons</strong>,
-        indicated by red negative number or a black &quot;-&quot; indicating no encumbrance. Any
+        indicated by red negative number or a black &quot;-&quot; indicating no encumbrance. Any{" "}
         <strong>infantry</strong> unit carrying the weapon has their movement reduced by the value.
       </>
     ),
@@ -246,11 +256,7 @@ const terms: GlossaryData[] = [
   },
   {
     name: "Critical Hit",
-    desc: (
-      <>
-        a significant hit that adds a penalty to morale checks.
-      </>
-    ),
+    desc: <>a significant hit that adds a penalty to morale checks.</>,
   },
   {
     name: "Armor",
@@ -363,8 +369,8 @@ const terms: GlossaryData[] = [
     desc: (
       <>
         <strong>fire</strong> from mortars and offboard artillery (and a few other weapons) that may
-        affect all <strong>units</strong> in a hex, and will ignore <strong>armor</strong> if an
-        armored unit is not <strong>fully armored</strong>.
+        affect all <strong>units</strong> in a hex, and will treat partially{" "}
+        <strong>armored</strong> vehicles as unarmored.
       </>
     ),
   },
@@ -420,11 +426,11 @@ const terms: GlossaryData[] = [
     name: "Stacking Limit",
     desc: (
       <>
-        the total size of <strong>units</strong> in a hex cannot exceed the stacking
-        limit ({ stackLimit }). Can be
-        temporarily exceeded when engaging in <strong>close combat</strong> — limit applies only to
-        each player&apos;s units, not the combined total, and players can overstack before combat,
-        but the surviving side&apos;s units must be reduced to the stacking limit after combat.
+        the total size of <strong>units</strong> in a hex cannot exceed the stacking limit (
+        {stackLimit}). Can be temporarily exceeded when engaging in <strong>close combat</strong> —
+        limit applies only to each player&apos;s units, not the combined total, and players can
+        overstack before combat, but the surviving side&apos;s units must be reduced to the stacking
+        limit after combat.
       </>
     ),
   },

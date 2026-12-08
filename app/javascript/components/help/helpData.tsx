@@ -39,6 +39,7 @@ import MovementOtherSection from "./MovementOtherSection";
 import MovementMineSection from "./MovementMineSection";
 import AssaultMoveOtherSection from "./AssaultMoveOtherSection";
 import SpecialRulesSection from "./SpecialRulesSection";
+// import StrategyNotesSection from "./StrategyNotesSection";
 
 export type HelpSection = {
   name: string,
