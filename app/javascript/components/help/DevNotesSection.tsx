@@ -25,7 +25,7 @@ export default function DevNotesSection() {
         was chaos; I wanted the game to be significantly unpredictable (but without failing to
         reward skill; there are still an endless supply of hard decisions to make). For
         transparency, the game rules are effectively board game rules, and could be used for a board
-        game implementation of the game without any meaningful changes, which (maybe) a few
+        game implementation of the game without any meaningful changes, with (maybe) a few
         exceptions for choices that were made to move along async play when possible.
       </p>
       <p>
@@ -38,8 +38,8 @@ export default function DevNotesSection() {
         weapon limited to one class, so &quot;high velocity&quot; weapons are good against tanks but
         less effective against infantry, and &quot;high explosive&quot; weapons are the opposite.
         It&apos;s a massive simplification, and not at all realistic (in reality, tanks and guns
-        typically had both types of ammunition), but it&apos;s simple and makes for a bit of a
-        rock-paper-scissors kind of system.
+        typically had both types of ammunition and better guns tended to be better at everything),
+        but it&apos;s simple and makes for a bit of a rock-paper-scissors kind of system.
       </p>
       <p>
         The initial goal had been more radical simplicity, but in the end that had to give way to
@@ -70,22 +70,24 @@ export default function DevNotesSection() {
       </p>
       <p>
         The result is a game that isn&apos;t particularly realistic but has the right vibes. Tanks
-        are king of the open, but infantry will savage unsupported tanks in urban or wooded
+        are the king of open terrain, but infantry will savage unsupported tanks in urban or wooded
         environments. Early war &quot;shitmobiles&quot; aren&apos;t much good against anything but
-        other tanks and infantry in the open (where they will spend as little time as possible), but
-        late- and post-war tanks are terrifying when they can maneuver. And the chaos makes
-        everything unpredictable with the very limited rallying making battles increasingly bloody
-        and intense as attacks and defenses fall apart. Close combat is risky and uncertain.
-        Artillery is dangerous because it&apos;s so inaccurate. Tank duels are high-stakes when
-        single lucky hits can kill even the best tanks. There&apos;s a bit of a cat-and-mouse feel
-        to the game as often the threat of actions can shape the battle as much as the actions that
-        are actually taken.
+        other tanks and infantry in the open (where the infantry will spend as little time as
+        possible), but late- and post-war tanks are terrifying when they can maneuver. And the chaos
+        makes everything unpredictable with the very limited rallying making battles increasingly
+        bloody and intense as attacks and defenses fall apart. Close combat is risky and uncertain.
+        Artillery ranges from whimsical to dangerous in close quarters because it&apos;s so
+        inaccurate. Tank duels are high-stakes when lighter weapons can kill even the heaviest tanks
+        if the shooter is lucky enough. And there&apos;s a bit of a cat-and-mouse feel to the game
+        as often the threat of actions can shape the battle as much as the actions that are actually
+        taken.
       </p>
       <p>
         There&apos;s also a bit of push-your-luck going on, for example with intensive fire making
-        weapon breakdowns much more likely, resulting in as many trade-offs and hard decisions as
-        possible. And that&apos;s another purpose of the initiative system as the game flows back
-        and forth.
+        weapon breakdowns much more likely, resulting in trade-offs and hard decisions. Do I try to
+        get the first shot, or wait and hope to withstand the attack to try and get a more favorable
+        opportunity shot? And there&apos;s the initiative system as the game flows
+        back and forth.
       </p>
       <p>
         And most importantly, the game plays fairly quickly while everything plays out. Were the
@@ -100,7 +102,7 @@ export default function DevNotesSection() {
         Japanese bonzai charges (as idiotic as they were in reality, they still can make for
         interesting scenarios) and other &quot;special weapon&quot; tactics. Hidden units (as if
         there were counters on top hiding the stacks) or special mobility via caves or simply being
-        able to have reinforcement pop up in unexpected locations. Random paradrops and all the
+        able to have reinforcements pop up in unexpected locations. Random paradrops and all the
         organizational chaos that implies. Mines and wire, but also engineer units to clear them.
         Realistic use of cavalry (as mobile infantry). Given that I got several hundres scenarios
         covering everything I wanted to cover, I feel pretty good about that. Including some
@@ -108,12 +110,12 @@ export default function DevNotesSection() {
         or mechanics (including elevation but more thinking of hidden units).
       </p>
       <p>
-        Lastly, considering some more mechanical aspecs: I wanted a d10 system because it gives a
+        Lastly, considering some more mechanical aspects: I wanted a d10 system because it gives a
         wider range of (finer) possible outcomes than a d6 system (though there is a single
         exception for determining artillery drift direction). I also basically use a logarithmic
         system for firepower and armor making dice thresholds simple shifts. Powers for the
         firepower &mdash; 64 sounds really big, but it&apos;s only five shifts from a firepower of
-        20, the same distance as a firepower of 5; 0-9 for armor, from armor that probably
+        20, the same distance from a firepower of 6; a flat 0-9 for armor, from armor that probably
         wouldn&apos;t actually have stopped machine gun rounds to the heaviest vehicles of the time.
       </p>
     </div>

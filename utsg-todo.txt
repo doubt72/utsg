@@ -3,7 +3,6 @@ Features/Bug Fixes
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios
     - Limit 1 / 3 for finished (not resigned) one game / 5 for ten games
-  + Developer notes
 
 Keep an Eye out for:
   ? Waiting for opponent fire check when it's a morale check after offboard
