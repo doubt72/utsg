@@ -516,7 +516,7 @@ export function fireHelpText(game: Game, to: Coordinate, target: Unit, reaction:
       critical = true
     }
   }
-  if (target.canCarrySupport) {
+  if (target.canCarrySupport || target.isHorse) {
     rc.push("")
     const froms = firing.map(f => new Coordinate(f.x, f.y))
     const mods = moraleModifiers(game, target, froms, to, source.incendiary)
@@ -527,7 +527,7 @@ export function fireHelpText(game: Game, to: Coordinate, target: Unit, reaction:
     if (critical) {
       rc.push(`-> on critical (2d10): ${moraleCheck + 4} (${chance2D10(moraleCheck + 4)}%)`)
     }
-  } else if (!target.armored) {
+  } else if (!target.armored && !target.isHorse) {
     rc.push("")
     rc.push("-> hit destroys vehicle")
   }

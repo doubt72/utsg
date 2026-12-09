@@ -173,7 +173,11 @@ export default class MoveState extends BaseState {
     const toSize = this.map.sizeAt(to)
   
     if (selection.unit.isVehicle) {
-      if (!terrTo.vehicle && !roadMove) { return hexOpenType.Closed }
+      if (!terrTo.vehicle && !roadMove) {
+        if (!(terrTo.name === "forest" && selection.unit.isHorse)) {
+          return hexOpenType.Closed
+        }
+      }
       if (terrTo.vehicle === "amph" && !roadMove && !selection.unit.amphibious) { return hexOpenType.Closed }
     }
     const facing = this.lastPath?.facing as Direction

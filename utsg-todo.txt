@@ -1,4 +1,6 @@
 Features/Bug Fixes
+  + Hit destroys vehicle (horse) message
+  + Horse move woods
   - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Save/play user scenarios

@@ -1,3 +1,9 @@
+# 0.177
+
+- Allow horse cavalry to deploy in/move through forest
+- Fix horse cavalry details in to-hit overlay
+- Updated 311, 516
+
 # 0.176
 
 - Split/join decoy squads

@@ -55,7 +55,9 @@ export default class DeployState extends BaseState {
     if (!hex.terrain.vehicle && !(hex.road && hex.roadType !== roadType.Path) && !uf.isFeature &&
         unit.isVehicle) {
       if (hex.baseTerrain !== terrainType.Shallow || uf.isFeature || !unit.amphibious) {
-        return hexOpenType.Closed
+        if (!(hex.baseTerrain === terrainType.Forest && !uf.isFeature && unit.isHorse)) {
+          return hexOpenType.Closed
+        }
       }
     }
     if (hex.terrain.gun === false && !uf.isFeature && (uf.type === unitType.Gun)) { return false }

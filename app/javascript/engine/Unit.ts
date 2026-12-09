@@ -362,6 +362,10 @@ export default class Unit {
     ].includes(this.type)
   }
 
+  get isHorse(): boolean {
+    return this.isCavalry && this.icon === "cav"
+  }
+
   get rotates(): boolean {
     return ![
       unitType.SupportWeapon, unitType.Leader, unitType.Squad, unitType.Team,

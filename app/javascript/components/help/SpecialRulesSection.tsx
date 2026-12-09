@@ -105,7 +105,7 @@ export default function SpecialRulesSection({ section }: SectionProps) {
           cavalry was carrying any units, the units are automatically dismounted (but don&apos;t
           require a morale check).
         </li>
-        <li>Horses and bicycles can use paths; motorcycles cannot.</li>
+        <li>Horses and bicycles can use paths; motorcycles cannot. Horses can enter woods.</li>
       </ul>
       <h3>{section}.5. Escape Hexes</h3>
       <p>

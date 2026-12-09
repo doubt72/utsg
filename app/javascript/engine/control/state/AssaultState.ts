@@ -131,7 +131,11 @@ export default class AssaultState extends BaseState {
       if (c.hasFeature && c.feature.type === featureType.Fire) { return hexOpenType.Closed }
     }
     if (selection.unit.isVehicle) {
-      if ((!terrTo.vehicle || !terrFrom.vehicle) && !roadMove) { return hexOpenType.Closed }
+      if ((!terrTo.vehicle || !terrFrom.vehicle) && !roadMove) {
+        if (!(terrTo.name === "forest" && selection.unit.isHorse)) {
+          return hexOpenType.Closed
+        }
+      }
       if ((terrTo.vehicle === "amph") && !roadMove && !selection.unit.amphibious) { return hexOpenType.Closed }
       for (const c of countersAt) {
         if (c.hasUnit && selection.unit.playerNation !== c.unit.playerNation && !c.unit.isWreck &&

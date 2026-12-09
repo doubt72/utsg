@@ -7,23 +7,22 @@ module Scenarios
     ALLIES = ["usa"].freeze
     AXIS = ["ger"].freeze
     STATUS = "b"
-    VERSION = "0.6"
+    VERSION = "0.7"
 
     DATE = [1944, 9, 19].freeze
     LAYOUT = [23, 23, "x"].freeze
 
     ALLIED_UNITS = {
       "0": { list: [
-        :usa_leader_6_2,
+        :usa_leader_6_1,
         :usa_leader_5_1,
-        [2, :usa_engineer_s],
+        :usa_engineer_s,
         [4, :usa_rifle_s],
-        [2, :usa_m2_browning],
+        [2, :usa_m1919_browning],
         :usa_m2_60mm,
-        :usa_radio_155mm,
-        [2, :usa_m3a1_half_track],
         [4, :usa_m4_sherman],
         [2, :usa_m18_hellcat],
+        [2, :usa_m3a1_half_track],
       ] },
     }.freeze
 
@@ -31,9 +30,9 @@ module Scenarios
       "0": { list: [
         :ger_leader_5_1,
         :ger_leader_3_1,
-        [7, :ger_conscript_s],
-        [3, :ger_mg_42],
-        :ger_panzerschreck,
+        [6, :ger_rifle_s],
+        [4, :ger_mg_42],
+        :ger_kz_8cm_grw_42,
         [5, :ger_panther_a_g],
         [2, :ger_jagdpanzer_iv],
         [2, :ger_stug_iv],
@@ -100,7 +99,7 @@ module Scenarios
           },
           axis_setup: {
             "0" => [
-              ["*", "0-4"], ["18-22", "*"],
+              ["16-22", "7-22"], ["*", "0-6"],
             ],
           },
         }
@@ -325,7 +324,7 @@ module Scenarios
             { t: "o" },
             { t: "o" },
             { t: "o" },
-            { t: "o", b: "f", be: [1, 6] },
+            { t: "o", b: "f", be: [1] },
             { t: "o" },
             { t: "o" },
             { t: "o", r: { d: [2, 5], t: "t" }, s: { d: [6, 4] } },
@@ -348,9 +347,9 @@ module Scenarios
             { t: "o", r: { d: [2, 6], t: "t" } },
             { t: "o", b: "f", be: [5, 6] },
             { t: "o", b: "f", be: [5, 6] },
-            { t: "o", b: "f", be: [5, 6] },
-            { t: "o", b: "f", be: [5, 6] },
-            { t: "o", b: "f", be: [1, 6, 5] },
+            { t: "f" },
+            { t: "f" },
+            { t: "f" },
             { t: "o", b: "f", be: [5, 6] },
             { t: "o", s: { d: [3, 5] } },
             { t: "o", r: { d: [2, 5], t: "t" } },
@@ -374,8 +373,8 @@ module Scenarios
             { t: "o" },
             { t: "o" },
             { t: "o" },
+            { t: "f" },
             { t: "o" },
-            { t: "o", b: "f", be: [1] },
             { t: "g" },
             { t: "g" },
             { t: "o", s: { d: [2, 6] } },
@@ -399,7 +398,7 @@ module Scenarios
             { t: "o" },
             { t: "o" },
             { t: "o" },
-            { t: "o", b: "f", be: [1, 2] },
+            { t: "o", b: "f", be: [1] },
             { t: "g" },
             { t: "g" },
             { t: "o", s: { d: [3, 6] } },
