@@ -2,7 +2,8 @@
 
 - Allow horse cavalry to deploy in/move through forest
 - Fix horse cavalry details in to-hit overlay
-- Updated 311, 516
+- Edit/tweak dev notes
+- Updated 311, 516, 523
 
 # 0.176
 

@@ -1,8 +1,6 @@
 Features/Bug Fixes
-  + Hit destroys vehicle (horse) message
-  + Horse move woods
-  - Train AI opponent
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
+  - Train AI opponent
   - Save/play user scenarios
     - Limit 1 / 3 for finished (not resigned) one game / 5 for ten games
 

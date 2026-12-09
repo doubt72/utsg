@@ -30,8 +30,9 @@ module Scenarios
       "3": { list: [
         :alm_leader_6_1,
         [4, :alm_elite_s],
-        [2, :alm_12_7mm_hmg],
-        [2, :alm_wz__35_at_rifle],
+        :alm_12_7mm_hmg,
+        :alm_rkm_wz__28,
+        :alm_wz__35_at_rifle,
         [4, :alm_horse],
       ] },
     }.freeze

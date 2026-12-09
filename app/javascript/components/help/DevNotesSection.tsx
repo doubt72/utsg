@@ -6,8 +6,8 @@ export default function DevNotesSection() {
       <p>
         <span className="inline-game-title">A Hex Too Far</span> started, essentially, as a tech
         demo that escaped containment. I was fooling around with React, discovered that SVG elements
-        could be React components... And here we are. With a bit of fooling around with web sockets
-        along the way.
+        could be React components... And here we are. With a bit of noodling with web sockets along
+        the way.
       </p>
       <p>
         The game took inspiration from a lot of things, from Combat Commander to Advanced Squad
@@ -57,16 +57,16 @@ export default function DevNotesSection() {
         complicated, but in the end I added them because it made the game just work better.
       </p>
       <p>
-        So how did it turn out? I&apos;m pretty happy with the result, the combined-arms (or not!)
-        rock-paper-scissors nature to the combat was what I wanted from the beginning. Infantry are
-        (minus some special weapons) completely ineffective against tanks at range, but tanks are
-        extremely vulnerable to infantry up close, and can suffer badly if not supported with
-        infantry. Tanks are powerful but inflexible glass hammers (any penetrating hit kills), and
-        infantry are resilient and harder to kill (first breaking before being eliminated, but also
-        able to rally and use cover). Leaders can be used to bolster infantry, combine their
-        attacks, and help them recover, but are otherwise mostly useless and expensive to lose. And
-        then you have guns which are good at range, but aren&apos;t mobile but otherwise have the
-        strengths and weaknesses of infantry.
+        So how did it turn out? I&apos;m pretty happy with the result, the combined-arms
+        rock-paper-scissors nature to the combat was what I wanted from the beginning. (Or sometimes
+        having to compensate if you don&apos;t have all the supporting units to make that work.)
+        Infantry are (minus some special weapons) completely ineffective against tanks at range, but
+        tanks are extremely vulnerable to infantry up close. Tanks are powerful but inflexible glass
+        hammers (any penetrating hit kills), and infantry are resilient and harder to kill (first
+        breaking before being eliminated, but also able to rally and use cover). Leaders can be used
+        to bolster infantry, combine their attacks, and help them recover, but are otherwise mostly
+        useless and expensive to lose. And then you have guns which are good at range, but
+        aren&apos;t mobile but otherwise have the strengths and weaknesses of infantry.
       </p>
       <p>
         The result is a game that isn&apos;t particularly realistic but has the right vibes. Tanks
@@ -86,37 +86,37 @@ export default function DevNotesSection() {
         There&apos;s also a bit of push-your-luck going on, for example with intensive fire making
         weapon breakdowns much more likely, resulting in trade-offs and hard decisions. Do I try to
         get the first shot, or wait and hope to withstand the attack to try and get a more favorable
-        opportunity shot? And there&apos;s the initiative system as the game flows
-        back and forth.
+        opportunity shot? And there&apos;s the initiative system as the game flows back and forth.
       </p>
       <p>
         And most importantly, the game plays fairly quickly while everything plays out. Were the
-        dice unfair to you? They always are, but you can always try again. And the game
-        &quot;feels&quot; right to me.
+        dice unfair to you? They always are, but you can always try again in another quick game. And
+        the game &quot;feels&quot; right to me.
       </p>
       <p>
         Another one of the goals of the system was the ability to cover almost everything either in
         the core rules or with a few special rules. Urban warfare, desert warfare, jungle warfare,
         big tank battles, small infantry actions, massive battles of attrition, with everything
-        in-between in a wide range of conditions. Finnish ski troop mobility advantages in winter.
-        Japanese bonzai charges (as idiotic as they were in reality, they still can make for
-        interesting scenarios) and other &quot;special weapon&quot; tactics. Hidden units (as if
-        there were counters on top hiding the stacks) or special mobility via caves or simply being
-        able to have reinforcements pop up in unexpected locations. Random paradrops and all the
-        organizational chaos that implies. Mines and wire, but also engineer units to clear them.
-        Realistic use of cavalry (as mobile infantry). Given that I got several hundres scenarios
-        covering everything I wanted to cover, I feel pretty good about that. Including some
-        scenarios that work pretty well here but would be tedious as hell on the table due to scale
-        or mechanics (including elevation but more thinking of hidden units).
+        in-between in a wide range of conditions. Urban snipers. Finnish ski troop mobility
+        advantages in winter. Japanese bonzai charges (as idiotic as they were in reality, they
+        still can make for interesting scenarios) and other &quot;special weapon&quot; tactics.
+        Hidden units (as if there were counters on top hiding the stacks) or special mobility via
+        caves or simply being able to have reinforcements pop up in unexpected locations. Random
+        paradrops and all the organizational chaos that implies. Mines and wire, but also engineer
+        units to clear them. Realistic use of cavalry (as mobile infantry). Given that I got several
+        hundres scenarios covering everything I wanted to cover, I feel pretty good about that.
+        Including some scenarios that work pretty well here but would be tedious as hell on the
+        table due to scale or mechanics (including elevation but more thinking of hidden units).
       </p>
       <p>
         Lastly, considering some more mechanical aspects: I wanted a d10 system because it gives a
         wider range of (finer) possible outcomes than a d6 system (though there is a single
         exception for determining artillery drift direction). I also basically use a logarithmic
-        system for firepower and armor making dice thresholds simple shifts. Powers for the
-        firepower &mdash; 64 sounds really big, but it&apos;s only five shifts from a firepower of
-        20, the same distance from a firepower of 6; a flat 0-9 for armor, from armor that probably
-        wouldn&apos;t actually have stopped machine gun rounds to the heaviest vehicles of the time.
+        system for firepower and armor making dice thresholds simple shifts. A power progression for
+        the firepower &mdash; 64 sounds really big, but it&apos;s only five shifts from a firepower
+        of 20, the same distance from a firepower of 6; a flat logarithmic 0-9 for armor, from armor
+        that probably wouldn&apos;t actually have stopped machine gun rounds to the heaviest
+        vehicles of the time.
       </p>
     </div>
   );

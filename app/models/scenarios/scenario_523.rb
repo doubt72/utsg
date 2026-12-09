@@ -14,18 +14,26 @@ module Scenarios
 
     ALLIED_UNITS = {
       "0": { list: [
-        [2, :alm_leader_5_1],
-        [7, :alm_regular_s],
+        :alm_leader_5_1,
+        [5, :alm_regular_s],
         :alm_12_7mm_hmg,
-        [2, :alm_wz__35_at_rifle],
         [2, :alm_zb_vz__30],
         :alm_81mm_mortar,
-        [5, :alm_horse],
-        [2, :alm_decoy_leader6],
-        [7, :alm_decoy_squad4_s],
+        :alm_decoy_leader6,
+        [5, :alm_decoy_squad4_s],
         :alm_decoy_weapon2,
         :alm_decoy_weapon1,
-        [4, :alm_decoy_weapon0],
+        [2, :alm_decoy_weapon0],
+      ] },
+      "3": { list: [
+        :alm_leader_5_1,
+        [5, :alm_regular_s],
+        [2, :alm_zb_vz__30],
+        :alm_wz__35_at_rifle,
+        [5, :alm_horse],
+        :alm_decoy_leader6,
+        [5, :alm_decoy_squad4_s],
+        [3, :alm_decoy_weapon0],
         [5, :alm_decoy_horse],
       ] },
     }.freeze
@@ -35,10 +43,10 @@ module Scenarios
         :ger_leader_6_1,
         :ger_leader_5_1,
         [2, :ger_leader_4_1],
-        [8, :ger_rifle_s],
-        [4, :ger_mg_34],
+        [10, :ger_rifle_s],
+        [6, :ger_mg_34],
       ] },
-      "4": { list: [
+      "2": { list: [
         :ger_leader_5_1,
         [2, :ger_rifle_s],
         :ger_mg_34,
@@ -100,8 +108,8 @@ module Scenarios
           allied_dir: 1,
           axis_dir: 4,
           victory_hexes: [
-            [14, 17, 1], [13, 2, 1], [4, 4, 1], [4, 20, 1], [4, 13, 1], [18, 18, 1], [18, 3, 1],
-            [15, 7, 1], [14, 12, 1],
+            [14, 17, 1], [13, 2, 1], [4, 4, 1], [18, 18, 1], [18, 3, 1], [15, 7, 1], [14, 12, 1],
+            [4, 15, 1], [6, 19, 1],
           ],
           allied_setup: {
             "0" => [
@@ -109,8 +117,18 @@ module Scenarios
               ["9-22", "11-12"], ["8-22", "13-15"], ["10-22", "16-17"], ["11-22", "18-19"],
               ["12-22", "20-22"],
             ],
+            "3" => [
+              [22, "1-21"], ["*", 0], ["*", 22],
+            ],
           },
-          axis_setup: { "0" => [["0-2", "*"]], "4" => [[0, "*"]] },
+          axis_setup: {
+            "0" => [
+              ["0-2", "*"],
+            ],
+            "2" => [
+              [0, "*"],
+            ],
+          },
         }
       end
 
