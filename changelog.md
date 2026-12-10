@@ -1,3 +1,8 @@
+# 0.178
+
+- Bug fix: allow crewed guns to be reaction fired now that they can intensive fire
+- Updated/promoted 701
+
 # 0.177
 
 - Allow horse cavalry to deploy in/move through forest

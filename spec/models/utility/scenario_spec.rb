@@ -390,7 +390,7 @@ RSpec.describe Utility::Scenario do
       expect(Utility::Scenario.checksum("615")).to be == "0.2a-80153b031d9242940e94819a34538373"
       expect(Utility::Scenario.checksum("616")).to be == "0.3a-69d66d38b2920847becfb2957c8868f0"
 
-      expect(Utility::Scenario.checksum("701")).to be == "0.3b-5ebb97d2e126be83070f270ed53f7927"
+      expect(Utility::Scenario.checksum("701")).to be == "1.0-328f89117f4a24e160b44e11e38b0c1f"
       expect(Utility::Scenario.checksum("702")).to be == "0.2a-a64f919ad27563e8b0cc87be6747842a"
       expect(Utility::Scenario.checksum("703")).to be == "0.2a-b3fa712be0e055e3071a88be9e5c9316"
       expect(Utility::Scenario.checksum("704")).to be == "0.2a-c1a0a80497c09f615414311700a42700"

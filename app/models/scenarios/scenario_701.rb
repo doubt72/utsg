@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Closer to the Edge"
     ALLIES = ["sk"].freeze
     AXIS = ["nk"].freeze
-    STATUS = "b"
-    VERSION = "0.3"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1950, 6, 25].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -15,9 +15,10 @@ module Scenarios
     ALLIED_UNITS = {
       "0": { list: [
         [2, :un_leader_4_1],
-        [6, :un_ecw_rok_army_s],
+        [7, :un_ecw_rok_army_s],
         [2, :un_crew_t],
-        [2, :un_m1919_browning],
+        [2, :un_m1918_bar],
+        :un_m1919_browning,
         :un_m1_81mm,
         :un_m9a1_bazooka,
         :un_radio_105mm,

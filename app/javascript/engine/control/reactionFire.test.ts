@@ -2442,4 +2442,156 @@ describe("reaction fire attacks", () => {
     expect(game.moraleChecksNeeded).toStrictEqual([])
     expect(reaction2.jammed).toBe(true)
   })
+
+  test("reaction fire for guns", () => {
+    const game = createFireGame()
+    const map = game.scenario.map
+    const unit = new Unit(testGTank)
+    unit.id = "test1"
+    unit.turretFacing = 1
+    unit.facing = 1
+    map.addCounter(new Coordinate(4, 2), unit)
+    map.select(unit)
+
+    const other1 = new Unit(testRInf)
+    other1.id = "target1"
+    const oloc = new Coordinate(0, 2)
+    map.addCounter(oloc, other1)
+    const other2 = new Unit(testRGun)
+    other2.id = "target2"
+    other2.facing = 4
+    map.addCounter(oloc, other2)
+    organizeStacks(map)
+
+    game.setGameState(new FireState(game, false))
+    select(map, {
+      counter: map.countersAt(oloc)[0],
+      target: { type: "map", xy: oloc }
+    }, () => {})
+    expect(other1.targetSelected).toBe(true)
+
+    const original = Math.random
+    vi.spyOn(Math, "random").mockReturnValue(0.01)
+    game.gameState?.finish()
+    Math.random = original
+
+    game.setGameState(new InitiativeState(game))
+    vi.spyOn(Math, "random").mockReturnValue(0.99)
+    game.gameState?.finish()
+    Math.random = original
+
+    expect(reactionFireCheck(game)).toBe(true)
+
+    game.setGameState(new ReactionState(game))
+    select(map, {
+      counter: map.countersAt(oloc)[1],
+      target: { type: "map", xy: oloc }
+    }, () => {})
+    expect(other2.selected).toBe(true)
+
+    game.setGameState(new FireState(game, true))
+    const state = game.fireState
+
+    expect(reactionFireHexes(game)).toStrictEqual([
+      { x: 4, y: 2 },
+    ])
+    const available = state.activeCounters
+    expect(available.length).toBe(4)
+    expect(available[0].marker.type).toBe("tracked_hull")
+    expect(available[1].unit.id).toBe("test1")
+    expect(available[2].unit.id).toBe("target1")
+    expect(available[3].unit.id).toBe("target2")
+
+    select(map, {
+      counter: map.countersAt(new Coordinate(4, 2))[0],
+      target: { type: "map", xy: new Coordinate(4, 2) }
+    }, () => {})
+    expect(unit.targetSelected).toBe(true)
+
+    vi.spyOn(Math, "random").mockReturnValue(0.01)
+    game.gameState?.finish()
+    Math.random = original
+
+    expect(game.lastAction?.type).toBe("reaction_fire")
+    expect(game.lastAction?.stringValue).toBe(
+      "reaction fire: Soviet 45mm M-42 at A3 fired at German PzKpfw 35(t) at E3; targeting roll: " +
+      "target 15, rolled 1 [d10x10: 1 x 1]: miss, firing weapon broken")
+  })
+
+  test("reaction intensive fire for guns", () => {
+    const game = createFireGame()
+    const map = game.scenario.map
+    const unit = new Unit(testGTank)
+    unit.id = "test1"
+    unit.turretFacing = 1
+    unit.facing = 1
+    map.addCounter(new Coordinate(4, 2), unit)
+    map.select(unit)
+
+    const other1 = new Unit(testRInf)
+    other1.id = "target1"
+    other1.activate()
+    const oloc = new Coordinate(0, 2)
+    map.addCounter(oloc, other1)
+    const other2 = new Unit(testRGun)
+    other2.id = "target2"
+    other2.facing = 4
+    other2.activate()
+    map.addCounter(oloc, other2)
+    organizeStacks(map)
+
+    game.setGameState(new FireState(game, false))
+    select(map, {
+      counter: map.countersAt(oloc)[0],
+      target: { type: "map", xy: oloc }
+    }, () => {})
+    expect(other1.targetSelected).toBe(true)
+
+    const original = Math.random
+    vi.spyOn(Math, "random").mockReturnValue(0.01)
+    game.gameState?.finish()
+    Math.random = original
+
+    game.setGameState(new InitiativeState(game))
+    vi.spyOn(Math, "random").mockReturnValue(0.99)
+    game.gameState?.finish()
+    Math.random = original
+
+    expect(reactionFireCheck(game)).toBe(true)
+
+    game.setGameState(new ReactionState(game))
+    select(map, {
+      counter: map.countersAt(oloc)[1],
+      target: { type: "map", xy: oloc }
+    }, () => {})
+    expect(other2.selected).toBe(true)
+
+    game.setGameState(new FireState(game, true))
+    const state = game.fireState
+
+    expect(reactionFireHexes(game)).toStrictEqual([
+      { x: 4, y: 2 },
+    ])
+    const available = state.activeCounters
+    expect(available.length).toBe(4)
+    expect(available[0].marker.type).toBe("tracked_hull")
+    expect(available[1].unit.id).toBe("test1")
+    expect(available[2].unit.id).toBe("target1")
+    expect(available[3].unit.id).toBe("target2")
+
+    select(map, {
+      counter: map.countersAt(new Coordinate(4, 2))[0],
+      target: { type: "map", xy: new Coordinate(4, 2) }
+    }, () => {})
+    expect(unit.targetSelected).toBe(true)
+
+    vi.spyOn(Math, "random").mockReturnValue(0.01)
+    game.gameState?.finish()
+    Math.random = original
+
+    expect(game.lastAction?.type).toBe("reaction_intensive_fire")
+    expect(game.lastAction?.stringValue).toBe(
+      "reaction fire: Soviet 45mm M-42 at A3 fired at German PzKpfw 35(t) at E3; targeting roll: " +
+      "target 20, rolled 1 [d10x10: 1 x 1]: miss, firing weapon broken")
+  })
 });

@@ -1,4 +1,5 @@
 Features/Bug Fixes
+  + Reaction fire guns
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Train AI opponent
   - Save/play user scenarios
