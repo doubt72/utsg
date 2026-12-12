@@ -1,3 +1,7 @@
+# 0.180
+
+- Updated 402
+
 # 0.179
 
 - Tweak timing of observe/decoy messages

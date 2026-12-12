@@ -1,10 +1,4 @@
 Features/Bug Fixes
-  + Message to shift undo so that you don't accidentally undo at beginning of game/turn
-  + Units should be observed if they start next to enemy units
-  + Carried weapons should not observe, particularly when carried by opponent
-  + Fake leaders shouldn't give leader bonus to real units
-  + Don't do reaction fire if no decoy units left
-  + Add decoy reaction fire range
   - Fix message timing to not need observation hack
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Train AI opponent
