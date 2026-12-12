@@ -1,4 +1,4 @@
-import { Coordinate, Direction, MoraleRange, Player } from "../utilities/commonTypes";
+import { Coordinate, Direction, MoraleRange, Player, unitType } from "../utilities/commonTypes";
 import {
   addSpecialUnitRules, alliedCodeToName, axisCodeToName, getFormattedDate, sortReinforcementList
 } from "../utilities/utilities";
@@ -70,7 +70,8 @@ export default class Scenario {
   map: Map;
   specialRules: string[]
 
-  constructor(data: ScenarioData, game?: Game, init: boolean = true) {
+  constructor(rawData: ScenarioData, game?: Game, init: boolean = true) {
+    const data = this.convertDecoyFP(rawData)
     this.rawData = data
 
     this.code = data.id
@@ -126,6 +127,57 @@ export default class Scenario {
         }
       }
     }
+  }
+
+  convertDecoyFP(data: ScenarioData): ScenarioData {
+    const rc = structuredClone(data)
+    for (const turn in rc.metadata.allied_units) {
+      const list = rc.metadata.allied_units[turn].list
+      for (const uf of list) {
+        if (uf.mk || !uf.d) { continue }
+        if (uf.t === unitType.Squad) {
+          uf.r = 1
+          for (const uf2 of list) {
+            if (uf2.mk || uf2.d) { continue }
+            if (uf2.t === unitType.Squad && uf.v === uf2.v && uf.r < uf2.r) {
+              uf.r = uf2.r
+            }
+          }
+        } else if (uf.t === unitType.SupportWeapon) {
+          uf.r = 1
+          for (const uf2 of list) {
+            if (uf2.mk || uf2.d) { continue }
+            if (uf2.t === unitType.SupportWeapon && uf.v === uf2.v && uf.r < uf2.r) {
+              uf.r = uf2.r
+            }
+          }
+        }
+      }
+    }
+    for (const turn in rc.metadata.axis_units) {
+      const list = rc.metadata.axis_units[turn].list
+      for (const uf of list) {
+        if (uf.mk || !uf.d) { continue }
+        if (uf.t === unitType.Squad) {
+          uf.r = 1
+          for (const uf2 of list) {
+            if (uf2.mk || uf2.d) { continue }
+            if (uf2.t === unitType.Squad && uf.v === uf2.v && uf.r < uf2.r) {
+              uf.r = uf2.r
+            }
+          }
+        } else if (uf.t === unitType.SupportWeapon) {
+          uf.r = 1
+          for (const uf2 of list) {
+            if (uf2.mk || uf2.d) { continue }
+            if (uf2.t === unitType.SupportWeapon && uf.v === uf2.v && uf.r < uf2.r) {
+              uf.r = uf2.r
+            }
+          }
+        }
+      }
+    }
+    return rc
   }
 
   setUnits({ metadata }: ScenarioData, game?: Game) {

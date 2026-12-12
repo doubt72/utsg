@@ -1,3 +1,14 @@
+# 0.179
+
+- Tweak timing of observe/decoy messages
+- Change deploy message when no undo to keep "split" button in same spot for quick presses
+- Don't skip reaction fire when decoys are "in range"
+- Bug fix: Deploy should trigger observation
+- Bug fix: Dropped/unmanned crewed and infantry weapons shouldn't trigger observation
+- Bug fix: decoy leaders shouldn't increase non-decoy infantry movement
+- Bug fix: removed decoys shouldn't trigger reaction fire
+- Updated/promoted 016
+
 # 0.178
 
 - Bug fix: allow crewed guns to be reaction fired now that they can intensive fire

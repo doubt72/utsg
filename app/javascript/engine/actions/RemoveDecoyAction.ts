@@ -36,7 +36,7 @@ export default class RemoveDecoyAction extends BaseAction {
       this.game.scenario.map.eliminateCounter(loc, t.id)
     }
     if (!this.game.suppressAnimations) {
-      setTimeout(() => this.game.addActionAnimations([{ loc, type: "decoy" }]), 1000)
+      setTimeout(() => this.game.addActionAnimations([{ loc, type: "decoy" }]), 800)
     }
     this.game.fireDisplaceNeeded = this.game.fireDisplaceNeeded.filter(c => !c.unit.decoy)
     this.game.moraleChecksNeeded = this.game.moraleChecksNeeded.filter(c => !c.unit.decoy)

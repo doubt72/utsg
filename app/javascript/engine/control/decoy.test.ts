@@ -1,9 +1,10 @@
 import { Coordinate, featureType, hexOpenType, windType } from "../../utilities/commonTypes"
 import Unit from "../Unit"
 import { describe, expect, test, vi } from "vitest"
-import { movementPastCost } from "./movement"
+import { mapSelectMovement, movementPastCost } from "./movement"
 import {
-  createBlankGame, testFire, testGInf, testGMGDecoy, testGSqdDecoy, testGTank, testMine, testRInf, testRSqdDecoy, testWire,
+  createBlankGame, testFire, testGInf, testGLdr, testGLdrDecoy, testGMGDecoy, testGSqdDecoy, testGTank, testMine,
+  testRInf, testRMG, testRSqdDecoy, testWire,
 } from "./testHelpers"
 import MoveState from "./state/MoveState"
 import actionsAvailable from "./actionsAvailable"
@@ -17,6 +18,8 @@ import SniperState from "./state/SniperState"
 import FireCheckState from "./state/FireCheckState"
 import RoutState from "./state/RoutState"
 import { observe } from "./decoy"
+import { reactionFireCheck } from "./reactionFire"
+import InitiativeState from "./state/InitiativeState"
 
 describe("decoy", () => {
   describe("decoy actions", () => {
@@ -220,6 +223,86 @@ describe("decoy", () => {
         ]
       )
     })
+
+    test("leadership", () => {
+      const game = createBlankGame()
+      const map = game.scenario.map
+
+      const decoy = new Unit(testGSqdDecoy)
+      decoy.id = "decoy"
+      const loc = new Coordinate(2, 2)
+      map.addCounter(loc, decoy)
+
+      const decoy2 = new Unit(testGLdrDecoy)
+      decoy2.id = "decoy2"
+      map.addCounter(loc, decoy2)
+      map.select(decoy)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.multiselect()
+
+      expect(mapSelectMovement(game, false)).toBe(5)
+    })
+
+    test("leadership from decoys not applied to non-decoys", () => {
+      const game = createBlankGame()
+      const map = game.scenario.map
+
+      const unit = new Unit(testGInf)
+      unit.id = "unit"
+      const loc = new Coordinate(2, 2)
+      map.addCounter(loc, unit)
+
+      const decoy2 = new Unit(testGLdrDecoy)
+      decoy2.id = "decoy"
+      map.addCounter(loc, decoy2)
+      map.select(unit)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.multiselect()
+
+      expect(mapSelectMovement(game, false)).toBe(4)
+    })
+
+    test("leadership from non-decoys applied to decoys", () => {
+      const game = createBlankGame()
+      const map = game.scenario.map
+
+      const decoy = new Unit(testGSqdDecoy)
+      decoy.id = "decoy"
+      const loc = new Coordinate(2, 2)
+      map.addCounter(loc, decoy)
+
+      const unit = new Unit(testGLdr)
+      unit.id = "unit"
+      map.addCounter(loc, unit)
+      map.select(decoy)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.multiselect()
+
+      expect(mapSelectMovement(game, false)).toBe(5)
+    })
+
+    test("leadership from non-decoys", () => {
+      const game = createBlankGame()
+      const map = game.scenario.map
+
+      const unit = new Unit(testGSqdDecoy)
+      unit.id = "unit"
+      const loc = new Coordinate(2, 2)
+      map.addCounter(loc, unit)
+
+      const unit2 = new Unit(testGLdr)
+      unit2.id = "unit2"
+      map.addCounter(loc, unit2)
+      map.select(unit)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.multiselect()
+
+      expect(mapSelectMovement(game, false)).toBe(5)
+    })
   })
 
   describe("units observed", () => {
@@ -309,6 +392,41 @@ describe("decoy", () => {
       expect(game.eliminatedUnits.length).toBe(0)
     })
 
+    test("unmanned weapon doesn't observe unit", () => {
+      const game = createBlankGame()
+      game.scenario.map.victoryHexes = []
+      const map = game.scenario.map
+
+      const enemy = new Unit(testRMG)
+      enemy.id = "enemy"
+      try {
+        map.addCounter(new Coordinate(4, 2), enemy)
+      } catch(err) {
+        // Warning expected for placing a unit by itself
+        expect(err instanceof StackingActionError).toBe(true)
+      }
+
+      const unit = new Unit(testGInf)
+      unit.id = "unit"
+      unit.observed = false
+      map.addCounter(new Coordinate(2, 2), unit)
+      map.select(unit)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.move(3, 2)
+      game.gameState?.finish()
+
+      expect(game.actions.length).toBe(1)
+      expect(game.actions[0].stringValue).toBe("German squad moved from C3 to D3")
+
+      expect(map.allCounters.length).toBe(2)
+      expect(map.allCounters[0].unit.name).toBe("DP-27")
+      expect(map.allCounters[0].unit.observed).toBe(true)
+      expect(map.allCounters[1].unit.name).toBe("Rifle")
+      expect(map.allCounters[1].unit.observed).toBe(false)
+      expect(game.eliminatedUnits.length).toBe(0)
+    })
+
     test("assault moving next to unobserved unit", () => {
       const game = createBlankGame()
       game.scenario.map.victoryHexes = []
@@ -383,6 +501,14 @@ describe("decoy", () => {
 
       expect(game.actions[0].stringValue).toBe("German squad moved from C3 to D3")
       expect(game.actions[1].stringValue).toBe("German unit Rifle observed at D3")
+      
+      game.setGameState(new InitiativeState(game))
+      const original = Math.random
+      vi.spyOn(Math, "random").mockReturnValue(0.99)
+      game.gameState?.finish()
+      Math.random = original
+
+      expect(reactionFireCheck(game)).toBe(true)
 
       expect(map.allCounters.length).toBe(2)
       expect(map.allCounters[0].unit.name).toBe("Rifle")
@@ -390,6 +516,65 @@ describe("decoy", () => {
       expect(map.allCounters[1].unit.name).toBe("Rifle")
       expect(map.allCounters[1].unit.observed).toBe(true)
       expect(game.eliminatedUnits.length).toBe(0)
+    })
+
+    test("observed decoy doesn't trigger reaction fire", () => {
+      const game = createBlankGame()
+      game.scenario.map.victoryHexes = []
+      const map = game.scenario.map
+
+      const enemy = new Unit(testRInf)
+      enemy.id = "enemy"
+      map.addCounter(new Coordinate(4, 2), enemy)
+
+      const unit = new Unit(testGSqdDecoy)
+      unit.id = "unit"
+      map.addCounter(new Coordinate(2, 2), unit)
+      map.select(unit)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.move(3, 2)
+      game.gameState?.finish()
+
+      expect(game.actions[0].stringValue).toBe("German squad moved from C3 to D3")
+      expect(game.actions[1].stringValue).toBe("German decoy squad removed at D3")
+      
+      game.setGameState(new InitiativeState(game))
+      const original = Math.random
+      vi.spyOn(Math, "random").mockReturnValue(0.99)
+      game.gameState?.finish()
+      Math.random = original
+
+      expect(reactionFireCheck(game)).toBe(false)
+    })
+
+    test("units moving should trigger reaction fire from decoys", () => {
+      const game = createBlankGame()
+      game.scenario.map.victoryHexes = []
+      const map = game.scenario.map
+
+      const enemy = new Unit(testRSqdDecoy)
+      enemy.id = "enemy"
+      map.addCounter(new Coordinate(4, 2), enemy)
+
+      const unit = new Unit(testGInf)
+      unit.id = "unit"
+      map.addCounter(new Coordinate(1, 2), unit)
+      map.select(unit)
+
+      game.setGameState(new MoveState(game))
+      game.moveState.move(2, 2)
+      game.gameState?.finish()
+
+      expect(game.actions[0].stringValue).toBe("German Rifle moved from B3 to C3")
+      
+      game.setGameState(new InitiativeState(game))
+      const original = Math.random
+      vi.spyOn(Math, "random").mockReturnValue(0.99)
+      game.gameState?.finish()
+      Math.random = original
+
+      expect(reactionFireCheck(game)).toBe(true)
     })
 
     test("unobserved unit moves next to decoy", () => {

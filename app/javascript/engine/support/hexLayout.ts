@@ -121,7 +121,6 @@ export function caveLayout(hex: Hex): PathLayout | false {
 export function sewerLayout(hex: Hex): PathLayout | false {
   if (hex.baseTerrain !== terrainType.Sewer) { return false }
   const dir = hex.direction
-  console.log(dir)
   const inset = 50
   const path = [
     "M", hex.xCorner(dir, inset), hex.yCorner(dir, inset),

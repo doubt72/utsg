@@ -35,7 +35,7 @@ export default class ObserveAction extends BaseAction {
       unit.observed = true
     }
     if (!this.game.suppressAnimations) {
-      setTimeout(() => this.game.addActionAnimations([{ loc, type: "observed" }]), 1000)
+      setTimeout(() => this.game.addActionAnimations([{ loc, type: "observed" }]), 1200)
     }
   }
 }

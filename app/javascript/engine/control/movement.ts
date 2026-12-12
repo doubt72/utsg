@@ -22,6 +22,8 @@ export function mapSelectMovement(game: Game, roadMove: boolean): number {
   if (selection.unit.canCarrySupport) {
     let minLdrMove = 99
     let minInfMove = 99
+    let nonDecoyInf = false
+    let nonDecoyLdr = false
     for(const sel of game.moveState.selection) {
       let check = false
       if (game.moveState.addActions) {
@@ -44,8 +46,13 @@ export function mapSelectMovement(game: Game, roadMove: boolean): number {
       }
       if (u.canCarrySupport && !u.leader && iMove < minInfMove) { minInfMove = iMove }
       if (u.leader && iMove < minLdrMove) { minLdrMove = iMove }
+      if (u.leader) {
+        if (!u.decoy) { nonDecoyLdr = true }
+      } else {
+        if (!u.decoy) { nonDecoyInf = true }
+      }
     }
-    if (minLdrMove === 99) {
+    if (minLdrMove === 99 || (!nonDecoyLdr && nonDecoyInf)) {
       move = minInfMove + allRoad
     } else {
       minInfMove += 1

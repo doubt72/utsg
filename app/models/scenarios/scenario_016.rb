@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Red October"
     ALLIES = ["ussr"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "b"
-    VERSION = "0.8"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1942, 10, 14].freeze
     LAYOUT = [15, 23, "x"].freeze
@@ -30,29 +30,21 @@ module Scenarios
         :ussr_leader_5_1,
         [4, :ussr_rifle_s],
         [2, :ussr_smg_s],
+        :ussr_dp_27,
         [2, :ussr_sc],
         :ussr_decoy_leader6,
         [6, :ussr_decoy_squad4_s],
-        [2, :ussr_decoy_weapon0],
+        [3, :ussr_decoy_weapon0],
       ] },
       "4": { list: [
         :ussr_leader_4_1,
         [4, :ussr_rifle_s],
         [2, :ussr_smg_s],
+        :ussr_dp_27,
         [2, :ussr_sc],
         :ussr_decoy_leader6,
         [6, :ussr_decoy_squad4_s],
-        [2, :ussr_decoy_weapon0],
-      ] },
-      "6": { list: [
-        :ussr_leader_5_1,
-        [4, :ussr_rifle_s],
-        [2, :ussr_smg_s],
-        :ussr_sc,
-        :ussr_dp_27,
-        :ussr_decoy_leader6,
-        [6, :ussr_decoy_squad4_s],
-        [2, :ussr_decoy_weapon0],
+        [3, :ussr_decoy_weapon0],
       ] },
     }.freeze
 
@@ -63,9 +55,9 @@ module Scenarios
         [3, :ger_leader_4_1],
         [2, :ger_pionier_s],
         [12, :ger_rifle_s],
-        [4, :ger_sc],
+        [2, :ger_sc],
         [6, :ger_mg_34],
-        [2, :ger_ft],
+        :ger_ft,
         :sniper5,
       ] },
       "3": { list: [
@@ -89,7 +81,7 @@ module Scenarios
     class << self
       def generate
         {
-          turns: 7,
+          turns: 5,
           first_deploy: 1,
           first_action: 2,
           date:,
@@ -151,10 +143,6 @@ module Scenarios
               [14, "17-21"], ["2-14", 22],
             ],
             "4" => [
-              [14, "0-1"], [3, 2], ["13-14", 2], [14, "3-14"], [6, 15], [14, "15-16"], [5, 17],
-              [14, "17-21"], ["2-14", 22],
-            ],
-            "6" => [
               [14, "0-1"], [3, 2], ["13-14", 2], [14, "3-14"], [6, 15], [14, "15-16"], [5, 17],
               [14, "17-21"], ["2-14", 22],
             ],

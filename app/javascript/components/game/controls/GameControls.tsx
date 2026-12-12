@@ -161,7 +161,16 @@ export default function GameControls({
             </OverlayTrigger>
           )
         } else {
-          return <div className="mt05em mb05em mr05em ml05em" key={i}>deploy units</div>
+          let message = `begin turn ${game.turn} - deploy units`
+          if (game.turn === 0) {
+            message = "game started — deploy units"
+          }
+          for (const a of actions) {
+            if (a.type === "undo") {
+              message = "deploy units"
+            }
+          }
+          return <div className="mt05em mb05em mr05em ml05em" key={i}>{message}</div>
         }
       } else if (a.type === "undeploy") {
         return <UndeployButton game={game} key={i} callback={callAllBack} vertical={vertical} />

@@ -207,19 +207,19 @@ export const testGMotorcycle: UnitData = {
 }
 
 export const testGSqdDecoy: UnitData = {
-  id: "g_inf_decoy", c: "ger", i: "decoy", n: "squad", s: 6, t: "sqd", v: 4, y: 0, d: 1, f: 0, r: 0, o: {},
+  id: "g_inf_decoy", c: "ger", i: "decoy", n: "squad", s: 6, t: "sqd", v: 4, y: 0, d: 1, f: 0, r: 5, o: {},
 }
 
 export const testGLdrDecoy: UnitData = {
-  id: "g_ldr_decoy", c: "ger", t: "ldr", n: "leader", i: "decoy", y: 0, d: 1, s: 1, f: 0, r: 0, v: 6, o: {},
+  id: "g_ldr_decoy", c: "ger", t: "ldr", n: "leader", i: "decoy", y: 0, d: 1, s: 1, f: 0, r: 1, v: 6, o: {},
 }
 
 export const testGMGDecoy: UnitData = {
-  id: "g_mg_decoy", c: "ger", t: "sw", i: "decoy", n: "weapon", y: 0, d: 1, f: 0, r: 0, v: -1, s: 1, o: {}
+  id: "g_mg_decoy", c: "ger", t: "sw", i: "decoy", n: "weapon", y: 0, d: 1, f: 0, r: 10, v: -1, s: 1, o: {}
 }
 
 export const testRSqdDecoy: UnitData = {
-  id: "r_inf_decoy", c: "ussr", i: "decoy", n: "squad", s: 6, t: "sqd", v: 4, y: 0, d: 1, f: 0, r: 0, o: {},
+  id: "r_inf_decoy", c: "ussr", i: "decoy", n: "squad", s: 6, t: "sqd", v: 4, y: 0, d: 1, f: 0, r: 2, o: {},
 }
 
 export const testRDump: UnitData = {

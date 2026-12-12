@@ -1,3 +1,4 @@
+import { Coordinate } from "../../utilities/commonTypes";
 import { formatNation } from "../../utilities/graphics";
 import Game from "../Game";
 import { GameActionData } from "../GameAction";
@@ -16,8 +17,26 @@ export default class FinishDeployAction extends BaseAction {
 
   get undoPossible() { return true }
 
+  checkForObservation(nation: string, loc: Coordinate) {
+    for (const c of this.map.countersAt(loc)) {
+      if (c.hasFeature || c.hasMarker) { continue }
+      if (c.unit.playerNation !== nation) {
+        this.game.observeNeeded.push(loc)
+      }
+    }
+  }
+
   mutateGame(): void {
-    // Does nothing
+    for (const c of this.map.allCounters) {
+      if (c.hasFeature || c.hasMarker) { continue }
+      const unit = c.unit
+      if (unit.crewed || unit.uncrewedSW) { continue }
+      const loc = c.hex as Coordinate
+      this.checkForObservation(unit.playerNation, loc)
+      for (const h of this.map.hexNeighbors(loc)) {
+        if (h) { this.checkForObservation(unit.playerNation, h.coord) }
+      }
+    }
   }
 
   undo(): void {

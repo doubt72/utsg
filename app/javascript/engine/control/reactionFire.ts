@@ -61,8 +61,10 @@ export function reactionAvailableCoords(game: Game): Coordinate[] {
         if (c.hasUnit) {
           let added = false
           if (c.unit.playerNation === otherNation) { continue }
+          if (c.unit.playerNation === otherNation) { continue }
           if (c.unit.parent && c.unit.parent.playerNation === otherNation) { continue }
-          if (c.unit.areaFire || c.unit.isBroken || c.unit.currentFirepower === 0) { continue }
+          if (c.unit.areaFire || c.unit.isBroken) { continue }
+          if (c.unit.currentFirepower === 0 && !c.unit.decoy) { continue }
           if (c.unit.operated) {
             if (c.unit.parent === undefined) { continue }
             if (c.unit.parent.isBroken || c.unit.parent.isExhausted || c.unit.parent.pinned) { continue }
@@ -179,7 +181,8 @@ export function placeReactionFireGhosts(game: Game) {
     for (let i = 0; i < path.length; i++) {
       for (const u of units) {
         const check = game.scenario.map.unitAtId(new Coordinate(path[i].x, path[i].y), u.u.id)
-        if (!check) {
+        const check2 = game.scenario.map.findCounterById(u.u.id)
+        if (!check && check2) {
           const copy = u.u.clone(true)
           if (path[i].facing && copy.rotates) { copy.facing = path[i].facing as Direction}
           if (path[i].turret && copy.turreted) { copy.turretFacing = path[i].turret as Direction}

@@ -38,8 +38,10 @@ export default function DevNotesSection() {
         weapon limited to one class, so &quot;high velocity&quot; weapons are good against tanks but
         less effective against infantry, and &quot;high explosive&quot; weapons are the opposite.
         It&apos;s a massive simplification, and not at all realistic (in reality, tanks and guns
-        typically had both types of ammunition and better guns tended to be better at everything),
-        but it&apos;s simple and makes for a bit of a rock-paper-scissors kind of system.
+        typically had both types of ammunition and better guns tended to be better at everything
+        &mdash; or more precisely, better at armor piercing and on par with lower-velocity
+        high-explosive ammunition), but it&apos;s simple and makes for a bit of a
+        rock-paper-scissors kind of system.
       </p>
       <p>
         The initial goal had been more radical simplicity, but in the end that had to give way to
@@ -90,8 +92,8 @@ export default function DevNotesSection() {
       </p>
       <p>
         And most importantly, the game plays fairly quickly while everything plays out. Were the
-        dice unfair to you? They always are, but you can always try again in another quick game. And
-        the game &quot;feels&quot; right to me.
+        dice unfair to you? They always are, but you can always try again in another quick game. In
+        the end, the game &quot;feels&quot; right to me.
       </p>
       <p>
         Another one of the goals of the system was the ability to cover almost everything either in
@@ -110,7 +112,7 @@ export default function DevNotesSection() {
       </p>
       <p>
         Lastly, considering some more mechanical aspects: I wanted a d10 system because it gives a
-        wider range of (finer) possible outcomes than a d6 system (though there is a single
+        wider range of (i.e., finer) possible outcomes than a d6 system (though there is a single
         exception for determining artillery drift direction). I also basically use a logarithmic
         system for firepower and armor making dice thresholds simple shifts. A power progression for
         the firepower &mdash; 64 sounds really big, but it&apos;s only five shifts from a firepower

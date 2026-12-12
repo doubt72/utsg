@@ -46,7 +46,7 @@ export function observeFrom(game: Game, loc: Coordinate, player: Player) {
     const targets: Counter[] = []
     for (const c of counters) {
       if (c.hasUnit && c.unit.nation !== nation) {
-        contact = true
+        if (!c.unit.crewed && !c.unit.uncrewedSW) { contact = true }
         if (c.unit.decoy) {
           decoys.push(c)
         } else if (!c.unit.observed) {
@@ -63,7 +63,6 @@ export function observeFrom(game: Game, loc: Coordinate, player: Player) {
     const targets: Counter[] = []
     for (const c of counters) {
       if (c.hasUnit && c.unit.nation === nation) {
-        contact = true
         if (c.unit.decoy) {
           decoys.push(c)
         } else if (!c.unit.observed) {
@@ -89,7 +88,7 @@ export function observe(game: Game, loc: Coordinate) {
       }
     }
   }
-  if (targets.length > 0) { observeAction(game, loc, targets, "observe") }
+  if (targets.length > 0) {observeAction(game, loc, targets, "observe") }
   if (decoys.length > 0) { observeAction(game, loc, decoys, "remove_decoy") }
   game.observeNeeded = game.observeNeeded.filter(o => o.x !== loc.x || o.y !== loc.y)
 }

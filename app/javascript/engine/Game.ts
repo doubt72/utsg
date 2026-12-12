@@ -547,11 +547,15 @@ export default class Game {
   }
 
   get currentPlayerNation(): string {
-    return this.currentPlayer === 1 ? this.playerOneNation : this.playerTwoNation
+    return this.nationForPlayer(this.currentPlayer)
   }
 
   get opponentPlayerNation(): string {
-    return this.currentPlayer !== 1 ? this.playerOneNation : this.playerTwoNation
+    return this.nationForPlayer(otherPlayer(this.currentPlayer))
+  }
+
+  nationForPlayer(player: Player): string {
+    return player === 1 ? this.playerOneNation : this.playerTwoNation
   }
 
   get alliedName(): string {
