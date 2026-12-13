@@ -1,4 +1,20 @@
 Features/Bug Fixes
+  - Interface tips
+    Start - Starting the game
+    Deploy - How to deploy / undeploy / split
+    Click on first unit - how to see stats go to help
+    Done Deploy - How to give orders / also hot keys / also buttons / also right click
+    First fire order - Making a fire group
+    First move order - Moving stacks or singles (button / hotkey)
+    First time click rout all - Routing all / odds
+    First time it shows undo after move - Undoing actions
+    First time selecting vehicle - How vehicles move / facing
+    First rally - how rally works
+    First movement with smoke - how smoke works
+    First time selecting unit that is activated - about rushing and intensive firing
+    First time selecting unit that is tired - why and what it affects and what it doesn't
+    First time selecting unit next to opponent - assault movement
+    First time selecting broken unit - about routing your own unit
   - Fix message timing to not need observation hack
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Train AI opponent
