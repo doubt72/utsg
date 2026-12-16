@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Tank School"
     ALLIES = ["usa"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "b"
-    VERSION = "0.7"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1944, 9, 19].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -29,6 +29,7 @@ module Scenarios
     AXIS_UNITS = {
       "0": { list: [
         :ger_leader_5_1,
+        :ger_leader_4_1,
         :ger_leader_3_1,
         [6, :ger_rifle_s],
         [4, :ger_mg_42],

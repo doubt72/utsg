@@ -688,7 +688,7 @@ export function canMultiMove(map: Map): boolean {
   if (!loc) { return false }
   let check = false
   for (const c of map.countersAt(loc)) {
-    if (c.hasUnit && canMove(c.unit, map)) {
+    if (c.hasUnit && canMove(c.unit, map) && c.unit.canCarrySupport) {
       if (check) { return true }
       check = true
     }
@@ -740,7 +740,7 @@ export function canMultiAssault(map: Map): boolean {
   if (!loc) { return false }
   let check = false
   for (const c of map.countersAt(loc)) {
-    if (c.hasUnit && canAssaultMove(c.unit)) {
+    if (c.hasUnit && canAssaultMove(c.unit) && c.unit.canCarrySupport) {
       if (check) { return true }
       check = true
     }

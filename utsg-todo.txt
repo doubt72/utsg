@@ -1,7 +1,9 @@
 Features/Bug Fixes
+  + No move group for vehicles
   - Interface tips
     Start - Starting the game
     Deploy - How to deploy / undeploy / split
+    Deploy machine gun for first time
     Click on first unit - how to see stats go to help
     Done Deploy - How to give orders / also hot keys / also buttons / also right click
     First fire order - Making a fire group

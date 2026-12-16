@@ -1,3 +1,8 @@
+# 0.182
+
+- Bug fix: don't show move/assault one/all for vehicles
+- Updated/promoted 311
+
 # 0.181
 
 - Updated 408
