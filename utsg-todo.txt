@@ -1,5 +1,4 @@
 Features/Bug Fixes
-  + No move group for vehicles
   - Interface tips
     Start - Starting the game
     Deploy - How to deploy / undeploy / split
