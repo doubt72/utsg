@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Operation Landcrab"
     ALLIES = ["usa"].freeze
     AXIS = ["jap"].freeze
-    STATUS = "b"
-    VERSION = "0.6"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1943, 5, 18].freeze
     LAYOUT = [15, 11, "x"].freeze
@@ -25,7 +25,8 @@ module Scenarios
 
     AXIS_UNITS = {
       "0": { list: [
-        :jap_leader_4_1,
+        :jap_leader_5_2,
+        :jap_leader_5_1,
         [6, :jap_b_division_s],
         [3, :jap_type_92_hmg],
         [2, :jap_type_92_70mm],
@@ -35,7 +36,7 @@ module Scenarios
     class << self
       def generate
         {
-          turns: 6,
+          turns: 5,
           first_deploy: 2,
           first_action: 1,
           date:,
