@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Sabre Dance"
     ALLIES = ["pol"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "b"
-    VERSION = "0.4"
+    STATUS = ""
+    VERSION = "1.0"
 
     DATE = [1939, 9, 1].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -98,7 +98,7 @@ module Scenarios
           allied_dir: 1,
           axis_dir: 4,
           victory_hexes: [
-            [17, 16, 1], [5, 17, 1], [8, 4, 2], [18, 4, 1], [18, 11, 1], [12, 4, 2], [4, 4, 2],
+            [5, 17, 1], [18, 4, 1], [18, 11, 1], [12, 4, 2], [4, 4, 2], [20, 16, 1], [14, 17, 1],
           ],
           allied_setup: {
             "0" => [

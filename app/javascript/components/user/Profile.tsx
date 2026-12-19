@@ -6,6 +6,7 @@ import { CustomCheckbox, ReturnButton } from "../utilities/buttons";
 import { getAPI, putAPI } from "../../utilities/network";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowCounterclockwise, Ban, StarFill } from "react-bootstrap-icons";
+import { tipDone, tipNoMove } from "../../engine/control/tips";
 
 type GameStats = { name: string, count: number, win: number, loss: number, wait: number, abandoned: number }
 type UserData = { username: string, email: string, proto?: string, mcp: string, banned: string }
@@ -28,6 +29,7 @@ export default function Profile() {
   const [stats, setStats] = useState<{ [index: string]: GameStats }>({})
   const [user, setUser] = useState<UserData | undefined>()
   const [resetSettings, setResetSettings] = useState<boolean>(true)
+  const [resetTips, setResetTips] = useState<boolean>(true)
   const [resetUser, setResetUser] = useState<boolean>(true)
 
   const [colorblind, setColorblind] = useState<boolean>(false)
@@ -186,9 +188,12 @@ export default function Profile() {
           { header }
           { statDisplay }
           { settings }
-          <div className="flex mt2em">
-            <div className="flex-fill"></div>
-            { resetSettings && localStorage.getItem("username") === username ?
+          { resetSettings && localStorage.getItem("username") === username ?
+            <div className="flex mt1em profile-prefs">
+              <div>
+                Reset map display settings (map size, etc.):
+              </div>
+              <div className="flex-fill"></div>
               <div>
                 <a className="custom-button nowrap" onClick={() => {
                   localStorage.removeItem("mapInterfaceShrink")
@@ -200,9 +205,28 @@ export default function Profile() {
                   localStorage.removeItem("mapMarkers")
                   setResetSettings(false)
                 }}>
-                  <ArrowCounterclockwise />reset map prefs
+                  <ArrowCounterclockwise />reset settings
                 </a>
-              </div> : "" }
+              </div>
+            </div> : "" }
+          { resetTips && localStorage.getItem("username") === username ?
+            <div className="flex mt1em profile-prefs">
+              <div>
+                Reset game interface tips:
+              </div>
+              <div className="flex-fill"></div>
+              <div>
+                <a className="custom-button nowrap" onClick={() => {
+                  localStorage.removeItem(tipDone)
+                  localStorage.removeItem(tipNoMove)
+                  setResetTips(false)
+                }}>
+                  <ArrowCounterclockwise />reset tips
+                </a>
+              </div>
+            </div> : "" }
+          <div className="flex mt2em">
+            <div className="flex-fill"></div>
             { localStorage.getItem("mcp") ?
               <div>
                 <a className="custom-button nowrap" onClick={() => {

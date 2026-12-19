@@ -16,7 +16,8 @@ import Map from "../../../engine/Map";
 import Counter from "../../../engine/Counter";
 import ReinforcementPanel from "../controls/ReinforcementPanel";
 import {
-  baseTerrainType, Coordinate, CounterSelectionTarget, Direction, Player
+  baseTerrainType, Coordinate, CounterSelectionTarget, Direction, Player,
+  unitType
 } from "../../../utilities/commonTypes";
 import MapHexOverlay from "./MapHexOverlay";
 import DirectionSelector from "./DirectionSelector";
@@ -41,6 +42,8 @@ import FireAction from "../../../engine/actions/FireAction";
 import ActionAnimation from "./ActionAnimation";
 import MapHexNight from "./MapHexNight";
 import { isRandomDrop } from "../../../engine/control/randomDrop";
+import { checkTip, TipCode } from "../../../engine/control/tips";
+import TipDisplay from "../TipDisplay";
 
 interface MapDisplayProps {
   map: Map;
@@ -97,6 +100,8 @@ export default function MapDisplay({
   const [terrainInfoOverlay, setTerrainInfoOverlay] = useState<JSX.Element | undefined>()
   const [reinforcementsOverlay, setReinforcementsOverlay] = useState<JSX.Element | undefined>()
   const [directionSelectionOverlay, setDirectionSelectionOverlay] = useState<JSX.Element | undefined>()
+
+  const [tipDisplay, setTipDisplay] = useState<JSX.Element | undefined>()
 
   const [weather, setWeather] = useState<JSX.Element | undefined>()
   const [initiative, setInitiative] = useState<JSX.Element | undefined>()
@@ -198,9 +203,39 @@ export default function MapDisplay({
   // IDEK what I'm doing with types here
   const svgRef = useRef<HTMLElement | SVGSVGElement>()
 
+  const setTip = (code: TipCode, high: boolean = false) => {
+    if (!checkTip(code)) {
+      setTipDisplay(s => {
+        if (s) { return s }
+        const y = high ? 20 : 90 + yMapOffset
+        return (
+          <TipDisplay code={code} x={width / 2 - 320} y={y} scale={scale ?? 1}
+                      callBack={() => setTipDisplay(undefined)} />
+        )
+      })
+    }
+  }
+
   useEffect(() => {
     updateCallback()
     if (!map.game || map.game.state !== "in_progress" || map.debug || preview) { return }
+    if (user === map.game.playerOneName || user === map.game.playerTwoName) {
+      setTip("welcome")
+    }
+    if (user === map.game.playerOneName && map.game.currentPlayer === 1 ||
+        user === map.game.playerTwoName && map.game.currentPlayer === 2) {
+      if (map.game.phase === gamePhaseType.Deploy) {
+        if (map.game.suppressNetwork) { setTip("deploy") }
+      } else if (map.game.phase === gamePhaseType.Main) {
+        setTip("done deploy", true)
+        if (checkTip("done deploy")) { setTip("initiative", true) }
+        if (checkTip("initiative") && map.game.lastAction?.undoPossible) {
+          setTip("undo", true)
+        }
+      } else if (map.game.phase === gamePhaseType.PrepRally) {
+        setTip("rally phase", true)
+      }
+    }
     if (map.game.phase !== gamePhase.phase || map.game.currentPlayer !== gamePhase.player) {
       setGamePhase({ phase: map.game.phase, player: map.game.currentPlayer })
       if (map.game.phase !== gamePhaseType.Deploy || map.game.currentUser !== user) {
@@ -219,7 +254,92 @@ export default function MapDisplay({
         setReinforcementTimeout(to)
       }
     }
-  }, [map.game?.phase, map.game?.currentPlayer, map.game?.state])
+  }, [map.game?.phase, map.game?.currentPlayer, map.game?.state, tipDisplay])
+
+  useEffect(() => {
+    if (!map.game || map.debug || preview) { return }
+    if (user !== map.game.playerOneName && map.game.currentPlayer === 1) { return }
+    if (user !== map.game.playerTwoName && map.game.currentPlayer === 2) { return }
+    if (map.selection && map.selection.hasUnit) {
+      const unit = map.selection.unit
+      setTip("unit select")
+      if (checkTip("unit select") && unit.canCarrySupport && !unit.leader) {
+        let checkMove = false
+        let checkFire = false
+        const loc = map.selection.hex as Coordinate
+        for (const c of map.countersAt(loc)) {
+          if (!c.hasUnit || unit.isBroken || c.unit.id === unit.id) { continue }
+          if (c.unit.canCarrySupport) { checkMove = true }
+          if (c.unit.leader) { checkFire = true}
+        }
+        if (checkFire) { setTip("fire group") }
+        if (checkTip("fire group") && checkMove) { setTip("move stack", true) }
+        if (checkTip("fire group") && checkTip("move stack") && unit.isNormal) {
+          let checkHex = false
+          for (const h of map.hexNeighbors(loc)) {
+            if (h) {
+              for (const c of map.countersAt(h.coord)) {
+                if (c.hasUnit && c.unit.playerNation !== unit.playerNation) {
+                  checkHex = true
+                }
+              }
+            }
+          }
+          if (checkHex) { setTip("next to opponent") }
+        }
+        // find neighbors and normal status
+      }
+      if (checkTip("unit select")) {
+        if (unit.isBroken && unit.canCarrySupport) {
+          setTip("broken unit", true)
+        } else if (unit.isTired) {
+          setTip("tired unit", true)
+        } else if (unit.isExhausted) {
+          setTip("exhausted unit", true)
+        } else if (unit.isActivated) {
+          setTip("activated unit", true)
+        }
+      }
+    } else if (map.game.gameState?.type === "deploy") {
+      const state = map.game.deployState
+      if (!state.counter.counter.isFeature) {
+        const unit = state.counter.counter as Unit
+        if (unit.uncrewedSW || unit.crewed) {
+          setTip("mg deploy")
+        } else {
+          setTip("unit select")
+        }
+      }
+    } else if (map.game.gameState?.type === "init") {
+      setTip("initiative roll", true)
+    } else if (map.game.gameState?.type === "reaction") {
+      setTip("reaction fire", true)
+    }
+    if (map.game.gameState?.type === "morale") {
+      setTip("morale check", true)
+    } else if (map.game.gameState?.type === "short_move") {
+      setTip("short move", true)
+    } else if (map.game.gameState?.type === "move") {
+      if (map.game.moveState.selection[0].counter.unit.type === unitType.Squad &&
+          map.game.moveState.selection[0].counter.unit.smokeCapable) {
+        setTip("move with smoke", true)
+      } else if (map.game.moveState.selection[0].counter.unit.isVehicle) {
+        setTip("vehicle select")
+        if (checkTip("vehicle select") && map.game.moveState.path.length > 1 &&
+            map.game.moveState.selection[0].counter.unit.turreted) {
+          setTip("turret", true)
+        }
+      }
+    } else if (map.game.gameState?.type === "routall") {
+      setTip("rout all", true)
+    }
+    if (map.game.gameState?.type === "fire" && map.game.fireState.targetSelection.length > 0) {
+      setTip("fire info")
+    }
+  }, [
+    map.game?.gameState, map.game?.moveState?.path?.length, map.selection,
+    map.targetSelection, tipDisplay
+  ])
 
   useEffect(() => {
     if (!map.game) { return }
@@ -1010,6 +1130,7 @@ export default function MapDisplay({
       {actionTooltip}
       {notification}
       {actionMenu}
+      {tipDisplay}
     </svg>
   )
 }

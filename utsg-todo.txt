@@ -1,22 +1,28 @@
 Features/Bug Fixes
+  - Human made
+  - Notification for player joining
+  - Multiple units dropped from truck
   - Interface tips
-    Start - Starting the game
-    Deploy - How to deploy / undeploy / split
-    Deploy machine gun for first time
-    Click on first unit - how to see stats go to help
-    Done Deploy - How to give orders / also hot keys / also buttons / also right click
-    First fire order - Making a fire group
-    First move order - Moving stacks or singles (button / hotkey)
-    First time click rout all - Routing all / odds
-    First time it shows undo after move - Undoing actions
-    First time selecting vehicle - How vehicles move / facing
-    First rally - how rally works
-    First movement with smoke - how smoke works
-    First time selecting unit that is activated - about rushing and intensive firing
-    First time selecting unit that is tired - why and what it affects and what it doesn't
-    First time selecting unit next to opponent - assault movement
-    First time selecting broken unit - about routing your own unit
-  - Fix message timing to not need observation hack
+    + Start - Starting the game
+    + Deploy - How to deploy / undeploy / split
+    + Deploy machine gun for first time
+    + Click on first unit - how to see stats go to help
+    + Done Deploy - How to give orders / also hot keys / also buttons / also right click
+    + First time it shows undo after move - Undoing actions
+    + First selection with inf/leader - Making a fire group
+    + First selection with inf stack - Moving stacks or singles (button / hotkey)
+    + First initiative check
+    + First time reaction fire triggered
+    + First morale check
+    + First movement with smoke - how smoke works
+    + First time selecting unit that is activated - about rushing and intensive firing
+    + First time selecting broken unit - about routing your own unit
+    + First time click rout all - Routing all / odds
+    + First time selecting vehicle - How vehicles move / facing
+    + First rally - how rally works
+    + First time selecting unit that is tired - why and what it affects and what it doesn't
+    + First time selecting unit next to opponent - assault movement
+  - Fix message timing to not need observation hack, redo animations
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)
   - Train AI opponent
   - Save/play user scenarios
