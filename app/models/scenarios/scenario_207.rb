@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Guns in the Groves"
     ALLIES = ["usa"].freeze
     AXIS = ["ita"].freeze
-    STATUS = "a"
-    VERSION = "0.3"
+    STATUS = "b"
+    VERSION = "0.4"
 
     DATE = [1943, 7, 12].freeze
     LAYOUT = [23, 23, "x"].freeze

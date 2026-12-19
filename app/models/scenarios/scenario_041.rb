@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Jumping at Shadows"
     ALLIES = ["ussr"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "a"
-    VERSION = "0.2"
+    STATUS = "b"
+    VERSION = "0.3"
 
     DATE = [1943, 7, 1].freeze
     LAYOUT = [32, 11, "x"].freeze
@@ -62,12 +62,12 @@ module Scenarios
       def description
         [
           "From almost the beginning of the war, Soviet partisans played a
-          significant role in the war on the eastern front. The core of the
-          partisans in 1941 were the remains of Red Army units destroyed in
-          the first phase of Operation Barbarossa, personnel of destruction
-          battalions, and the local Communist Party and Komsomol activists who
-          chose to remain in Soviet-occupied prewar Poland. The most common
-          unit of the period was a detachment.",
+          significant role on the eastern front. The remains of Red Army units
+          destroyed in the first phase of Operation Barbarossa, personnel of
+          destruction battalions, and the local Communist Party and Komsomol
+          activists who chose to remain in Soviet-occupied prewar Poland
+          formed the core of partisans' forces in 1941. The most common unit
+          of the period was a detachment.",
           "The first detachments commanded by Red Army officers and local
           Communist Party activists were formed in the first days of
           hostilities between Germany and the Soviet Union. Some partisan

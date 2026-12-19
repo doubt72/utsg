@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Iron Fist"
     ALLIES = ["chi"].freeze
     AXIS = ["jap"].freeze
-    STATUS = "a"
-    VERSION = "0.4"
+    STATUS = "b"
+    VERSION = "0.5"
 
     DATE = [1937, 8, 19].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -71,7 +71,7 @@ module Scenarios
     class << self
       def generate
         {
-          turns: 9,
+          turns: 8,
           first_deploy: 1,
           first_action: 1,
           date:,

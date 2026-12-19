@@ -6,8 +6,8 @@ module Scenarios
     NAME = "The Longest Night"
     ALLIES = ["usa"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "a"
-    VERSION = "0.2"
+    STATUS = "b"
+    VERSION = "0.3"
 
     DATE = [1944, 6, 6].freeze
     LAYOUT = [32, 23, "x"].freeze

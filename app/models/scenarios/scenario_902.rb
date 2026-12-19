@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Infernal Machines"
     ALLIES = ["cze"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "a"
-    VERSION = "0.2"
+    STATUS = "b"
+    VERSION = "0.3"
 
     DATE = [1938, 10, 3].freeze
     LAYOUT = [23, 23, "x"].freeze
@@ -42,7 +42,7 @@ module Scenarios
     class << self
       def generate
         {
-          turns: 6,
+          turns: 5,
           first_deploy: 1,
           first_action: 2,
           date:,

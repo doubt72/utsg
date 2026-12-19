@@ -6,8 +6,8 @@ module Scenarios
     NAME = "Steel and Thunder"
     ALLIES = ["usa"].freeze
     AXIS = ["ger"].freeze
-    STATUS = "a"
-    VERSION = "0.3"
+    STATUS = "b"
+    VERSION = "0.4"
 
     DATE = [1945, 3, 6].freeze
     LAYOUT = [23, 23, "x"].freeze
