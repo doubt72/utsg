@@ -1,6 +1,6 @@
 Features/Bug Fixes
+  + Notification for player joining
   - Human made
-  - Notification for player joining
   - Multiple units dropped from truck
   - Fix message timing to not need observation hack, redo animations
   - Update tutorial (with tutorial scenario), video playthroughs (clash of steel)

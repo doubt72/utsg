@@ -1,5 +1,6 @@
 # 0.184
 
+- Add notification when someone joins a game more than five minutes after creation
 - Added interface tips
 - Updated/promoted 516
 - Promoted 041, 207, 313, 324, 523, 607, 703, 902, 910 to beta

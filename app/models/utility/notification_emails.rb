@@ -28,6 +28,20 @@ module Utility
       )
     end
 
+    def self.joined_your_game(user, game)
+      ::Utility::ElasticEmail::Email.send(
+        user, "A player has joined your game on A Hex Too Far",
+        email_template(
+          user, <<~BODY
+            <p>
+              An new player has joined your
+              game <a href="https://ahextoofar.games/game/#{game.id}">(#{game.name})</a>.
+            </p>
+          BODY
+        )
+      )
+    end
+
     def self.confirmation_content
       <<~CONFIRMATION
         <p>

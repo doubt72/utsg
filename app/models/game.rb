@@ -137,6 +137,7 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
     GameAction.create!(sequence: last_sequence + 1, game: self, user:, player:,
                        data: { action: "join", old_initiative: 0 })
+    join_game_notification
     self
   end
 
@@ -227,6 +228,12 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
   def check_players
     needs_player! if (ready? || in_progress?) && !game_full?
     ready! if needs_player? && game_full?
+  end
+
+  def join_game_notification
+    return unless created_at < 5.minutes.ago
+
+    ::Utility::NotificationEmails.joined_your_game(owner, self)
   end
 
   def game_full?

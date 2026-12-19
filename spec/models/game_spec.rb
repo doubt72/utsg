@@ -154,4 +154,26 @@ RSpec.describe Game do
       expect(game.needs_turn_notification).to be == true
     end
   end
+
+  context "join notification" do
+    let(:user) { create(:user) }
+    let(:user2) { create(:user) }
+
+    it "doesn't notify when game just created" do
+      game = create(:game, owner: user, player_one: user, name: "game", state: :needs_player)
+      expect(Utility::NotificationEmails).not_to receive(:joined_your_game)
+
+      game.join(user2)
+      expect(game.player_two).to be == user2
+    end
+
+    it "notifies when game is older" do
+      game = create(:game, owner: user, player_one: user, name: "game", state: :needs_player,
+                           created_at: 6.minutes.ago)
+      expect(Utility::NotificationEmails).to receive(:joined_your_game)
+
+      game.join(user2)
+      expect(game.player_two).to be == user2
+    end
+  end
 end
